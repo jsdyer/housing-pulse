@@ -23,6 +23,7 @@ class ReportTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             stage = Path(tmp)
             (stage / 'data').mkdir()
+            (stage / 'rent-rules.html').write_bytes((Path(__file__).resolve().parents[1] / 'web/rent-rules.html').read_bytes())
             (stage / 'data/context.json').write_text(json.dumps(context))
             publish(stage, data, {'retrieved': '2025-11-28'})
             report = (stage / 'records/halifax-rent/index.html').read_text()
@@ -35,7 +36,8 @@ class ReportTests(unittest.TestCase):
             self.assertIn('1,350 completed homes in 2023', annual)
             self.assertIn('Unavailable', annual)
             urls = [el.text for el in ElementTree.parse(stage / 'sitemap.xml').findall('.//{*}loc')]
-            self.assertEqual(len(urls), 3)
+            self.assertEqual(len(urls), 4)
+            self.assertIn('../rent-increase-rules/#nova-scotia', report)
             for url in urls:
                 local = stage / url.split('/housing-pulse/')[1] / 'index.html'
                 self.assertIn(f'rel="canonical" href="{url}"', local.read_text())

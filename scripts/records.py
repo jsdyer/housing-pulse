@@ -148,6 +148,8 @@ def metro_views(stage, data, checked, province_names):
         body += f'<section><h2>Recent quarters for {escape(kind.lower())}</h2>' + table(['Quarter', 'Average asking rent', 'Average paid rent'], [(quarter(d),amount(series[ASK, kind].get(d)),amount(series[PAID, kind].get(d))) for d in reversed(history)]) + '</section>'
         group = groups.get(name)
         more = [('../', 'All Canadian housing reports'), ('/movebench/', 'Compare moving costs using your own rent and job offers')]
+        if group in ('British Columbia', 'Alberta', 'Ontario', 'Nova Scotia'):
+            more.append(('../rent-increase-rules/#' + slug(group), 'Rent increases and notice in ' + group))
         if name == 'Halifax':
             more.insert(0, ('/field-notes/comparing-halifax-rent-and-child-care/', 'Compare Halifax rent and child care'))
         if group in province_names:
@@ -212,6 +214,7 @@ def publish(stage, data, status):
     if not metros or not annual:
         raise ValueError('No usable housing reports in this edition')
     body = '<section><h2>Find your rental market</h2><p>Choose a metropolitan area to see monthly rents for apartments, houses and rooms wherever estimates are available.</p>'
+    body += '<p>' + link('rent-increase-rules/', 'Check rent increase limits and notice in four provinces') + '</p>'
     grouped = set()
     for label, places in REGIONS.items():
         available = [place for place in sorted(places) if place in metros]
@@ -223,8 +226,13 @@ def publish(stage, data, status):
     body += '</section><section><h2>Rent and earnings by province</h2><p>Compare the change in rent prices with weekly earnings over the same complete calendar years, and look up annual housing completions.</p>' + links([(annual_key(place)+'/',place) for place in annual]) + '</section>'
     description = 'Find apartment asking rents, rents paid by existing tenants and quarterly histories by metro area, or compare rent and earnings growth by province.'
     directory = write_page(stage, '', 'Canadian apartment rents by city and housing trends by province', 'Canadian rent and housing reports', description, body)
+    # The short filename and the sitemap route share one source and canonical URL.
+    guide = stage / 'records/rent-increase-rules'
+    guide.mkdir()
+    guide_page = (stage / 'rent-rules.html').read_text(encoding='utf-8')
+    (guide / 'index.html').write_text(guide_page.replace('href="./', 'href="../../'), encoding='utf-8')
     mapping = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
-    for url in [directory, *sorted(metros.values()), *sorted(annual.values())]:
+    for url in [directory, ORIGIN + "records/rent-increase-rules/", *sorted(metros.values()), *sorted(annual.values())]:
         ET.SubElement(ET.SubElement(mapping, 'url'), 'loc').text = url
     ET.ElementTree(mapping).write(stage / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
     examples = [name for name in ('Halifax', 'Toronto', 'Vancouver') if name in metros]

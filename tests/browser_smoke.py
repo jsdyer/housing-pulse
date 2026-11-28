@@ -86,6 +86,12 @@ def main():
                 page.wait_for_function("document.querySelector('#context-geo').value === 'Nova Scotia'")
                 reader = browser.new_context(java_script_enabled=False, viewport={"width": 320, "height": 640}).new_page()
                 reader.goto(f"http://127.0.0.1:{server.server_port}/example-tool/records/")
+                reader.get_by_role("link", name="Check rent increase limits and notice in four provinces").click()
+                reader.get_by_role("link", name="Ontario", exact=True).click()
+                assert reader.url.endswith("#ontario")
+                reader.get_by_role("link", name="Compare Toronto asking and paid rents").click()
+                assert "Toronto" in reader.locator("h1").inner_text()
+                reader.goto(f"http://127.0.0.1:{server.server_port}/example-tool/records/")
                 reader.get_by_role("link", name="Vancouver", exact=True).click()
                 assert reader.get_by_role("table").count() == 2
                 assert reader.evaluate("document.documentElement.scrollWidth <= innerWidth")

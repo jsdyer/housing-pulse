@@ -6,6 +6,7 @@
 Compare Halifax and Vancouver for a two-bedroom apartment in the second quarter of 2026. Average asking rents were $2,400 and $3,030, while average paid rents were $1,770 and $2,470. Switch to rental housing starts to explore a different source and monthly reporting period.
 A separate province-matched panel compares rent CPI, average weekly earnings and all-area housing completions over the same complete calendar years. Use the latest-common-years button for a fully numeric three-way comparison; newer unavailable completions remain gaps.
 Each metro report compares unit types in one quarter, shows available asking and paid rents side by side, and opens the matching selection in the chart. Provincial reports compare complete rent-index and earnings years and date the latest published completion count separately.
+The rent-increase guide covers British Columbia, Alberta, Ontario and Nova Scotia, with the effective-year rate, notice period and lease exceptions. Each province links to its tenancy authority and city-level asking and paid rents.
 <!-- /coolcode:guide -->
 
 [Browse metro rent and provincial housing reports](https://coolcode.ca/housing-pulse/records/).
@@ -41,3 +42,7 @@ The added panel uses Canada and the ten exact provinces. Rent CPI is table 18-10
 The current completion file has numeric values only through 2022. This is also true in its official 2026 release; we do not invent newer values. The default recent five-year comparison shows that gap, and **Use latest years with all three measures** selects a real common historical window. Rent CPI measures price change, not dollar rent; differences between rent and earnings growth are percentage points, not affordability ratios or causal claims. Census geography vintages and the populations of the three surveys differ and are disclosed.
 
 Edit `config/context.json` for exact published geographies and first year, then run `python scripts/refresh_context.py`. The monthly workflow runs it after the original collection. Output `web/data/context.json` has independent successful `checked_at`, source table/vector references and full annual values. Failed downloads/parsing leave the old file and stop publication. Optional `--source-dir /path` reads the exact three official ZIP files for reproducible validation. Run existing tests/build, commit and inspect Pages. No keys or private inputs are required.
+
+## Provincial rent rules
+
+[Compare provincial limits and notice](https://coolcode.ca/housing-pulse/records/rent-increase-rules/). The guide is a dated editorial reference for 2026–27. Its review date changes when the provincial guidance has been rechecked. Edit its single source in `web/rent-rules.html`; the offline build also publishes the canonical result and links it from the relevant city pages. The monthly survey refresh applies to the data series. The sources panel links to CMHC’s separately published Equifax mortgage delinquency table, where readers can check release and coverage notes.
