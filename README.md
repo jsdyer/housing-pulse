@@ -7,6 +7,7 @@ Compare Halifax and Vancouver for a two-bedroom apartment in the second quarter 
 A separate province-matched panel compares rent CPI, average weekly earnings and all-area housing completions over the same complete calendar years. Use the latest-common-years button for a fully numeric three-way comparison; newer unavailable completions remain gaps.
 Each metro report compares unit types in one quarter, shows available asking and paid rents side by side, and opens the matching selection in the chart. Provincial reports compare complete rent-index and earnings years and date the latest published completion count separately.
 The rent-increase guide covers British Columbia, Alberta, Ontario and Nova Scotia, with the effective-year rate, notice period and lease exceptions. Each province links to its tenancy authority and city-level asking and paid rents.
+Compare monthly BC market and residential transfers by jurisdiction. The City and Township of Langley have separate identifiers. A blank observation stays unavailable.
 <!-- /coolcode:guide -->
 
 [Browse metro rent and provincial housing reports](https://coolcode.ca/housing-pulse/records/).
@@ -46,3 +47,9 @@ Edit `config/context.json` for exact published geographies and first year, then 
 ## Provincial rent rules
 
 [Compare provincial limits and notice](https://coolcode.ca/housing-pulse/records/rent-increase-rules/). The guide is a dated editorial reference for 2026–27. Its review date changes when the provincial guidance has been rechecked. Edit its single source in `web/rent-rules.html`; the offline build also publishes the canonical result and links it from the relevant city pages. The monthly survey refresh applies to the data series. The sources panel links to CMHC’s separately published Equifax mortgage delinquency table, where readers can check release and coverage notes.
+
+### BC monthly property transfers
+
+[Compare BC Finance jurisdictions](https://coolcode.ca/housing-pulse/bc-property-transfers/). Set two published municipal or rural jurisdictions, month, and count series, then copy the URL for that comparison. Regional district and municipal codes form the geographic key because a rural code can occur in more than one district. The counts are total market transfers and their residential subset; median FMV uses all market transfers. Source suppression and missing observations display as unavailable.
+
+The monthly workflow runs `python3 scripts/transfers.py`. It discovers official municipal CSVs in each annual BC Finance catalogue edition from 2025 through the present year and records exact source URLs and latest available month in `data/transfer-status.json`. The chart, static Langley example and JSON download use that validated offline edition.

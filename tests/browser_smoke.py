@@ -99,6 +99,22 @@ def main():
                 assert reader.get_by_role("table").count() == 1
                 assert reader.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 assert not errors, errors
+                probe = browser.new_page(viewport={"width":390,"height":844})
+                probe.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
+                probe.get_by_role("link",name="BC transfers",exact=True).click()
+                assert probe.locator('link[rel="canonical"]').get_attribute("href").endswith("/bc-property-transfers/")
+                probe.locator('#month').select_option('2026-10')
+                probe.locator('#metric').select_option('residential')
+                places = json.loads((ROOT/'dist/data/transfers.json').read_text())
+                pair = [places[key]['months']['2026-10'] for key in ('15-216','15-311')]
+                for label, values in zip(('City of Langley','Township of Langley'), pair):
+                    assert f'{label}: {values[0]:,} market transfers, {values[1]:,} residential' in probe.locator('#selected').inner_text()
+                assert probe.locator('#history tbody tr').first.locator('td').all_text_contents()==['2026-10',*[f'{v[1]:,}' for v in pair]]
+                probe.locator('#right').select_option('25-787')
+                assert 'right=25-787' in probe.url
+                assert probe.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                probe.screenshot(path=str(ROOT / "browser-checks" / "bc-property-transfers-mobile.png"))
+                probe.close()
                 browser.close()
             print("Browser checks passed: project subpath, published values, filters and mobile layout")
         finally:

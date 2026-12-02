@@ -1,7 +1,7 @@
 {
   "id": "housing-pulse",
   "title": "Housing Pulse",
-  "description": "Compare Canadian rents, earnings and housing construction with matched places and dated series.",
+  "description": "Compare Canadian rents, earnings, construction and monthly BC property transfers by jurisdiction.",
   "category": "money",
   "tags": [
     "housing",
@@ -17,7 +17,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "CMHC housing surveys and Statistics Canada rent CPI, earnings and rent estimates retain exact geography and observation dates.",
+    "detail": "CMHC housing surveys and Statistics Canada rent CPI, earnings and rent estimates retain exact geography and observation dates. Measures include BC Finance municipal market and residential transfer counts by month.",
     "cadence": "Monthly",
     "probes": [
       {
@@ -49,6 +49,19 @@
           "checked_at"
         ],
         "label": "Comparable series checked"
+      },
+      {
+        "url": "https://coolcode.ca/housing-pulse/data/transfer-status.json",
+        "path": [
+          "checked_at"
+        ],
+        "label": "BC transfers checked",
+        "count_at": {
+          "path": [
+            "jurisdictions"
+          ],
+          "unit": "jurisdiction and regional district pairs"
+        }
       }
     ]
   },

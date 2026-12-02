@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-12-02T08:56:52+00:00",
+  "latest_period": "2026-10",
+  "first_period": "2025-01",
+  "jurisdictions": 241,
+  "sources": [
+    {
+      "year": 2025,
+      "url": "https://catalogue.data.gov.bc.ca/dataset/d17afae5-9b6f-4bff-89bc-c10f4d43bf05/resource/439c60f4-ae99-42e2-aea4-b813640efea1/download/municipal_monthly_2025.csv"
+    },
+    {
+      "year": 2026,
+      "url": "https://catalogue.data.gov.bc.ca/dataset/44681fcc-d4c4-4295-b52b-dd70225b3720/resource/051b1620-5c3d-4410-a779-b393081a9078/download/municipal_monthly_2026.csv"
+    }
+  ]
+}

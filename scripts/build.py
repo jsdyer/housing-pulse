@@ -3,6 +3,7 @@
 from html import escape
 import json
 from pathlib import Path
+from regional_page import publish_page
 import re
 import shutil
 import tempfile
@@ -70,6 +71,7 @@ def build(root=ROOT):
         if re.search(r"\{\{[A-Z_]+\}\}", page):
             raise ValueError("Unresolved template placeholder in web/index.html")
         index.write_text(page, encoding="utf-8")
+        publish_page(stage)
         (stage / ".nojekyll").touch()
         if output.exists():
             shutil.rmtree(output)
