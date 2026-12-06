@@ -5,3 +5,19 @@
 #context-cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}#context-cards small{display:block;margin-block:.6rem}#context-common{font:inherit;padding:.6rem .8rem;cursor:pointer;max-width:100%}
 
 .place-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.45rem 1.5rem;padding-left:1.5rem}.place-list li{padding-right:.6rem}footer p{max-width:76rem;margin:1rem auto;padding-inline:clamp(1rem,4vw,3rem)}
+
+h1::before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: .25em;
+  vertical-align: -.15em;
+  background: url("./mark.svg") center / contain no-repeat;
+}
+:root { --ink:#173548; --muted:#455d6b; --accent:#124c69; --wash:#e2f1f4; --rule:#acc4cc; --paper:#f7f9fa; --card:#fff; }
+nav { padding-block:.7rem; }
+.heading { padding-block:.85rem; }
+.heading h1 { font-size:clamp(2rem,4.6vw,3.55rem); }
+.heading p { margin:.4rem 0; font-size:1rem; }
+.heading .over { font-size:.78rem; }

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Apartment block and a house</title>
+  <rect width="64" height="64" rx="13" fill="#174964"/>
+  <path fill="#9dd5df" d="M10 55V9h27v46Z"/>
+  <path stroke="#174964" stroke-width="6" stroke-dasharray="6 5" d="M19 15v33m10-33v24"/>
+  <path fill="#ffbf77" stroke="#174964" stroke-width="3" d="m23 38 18-16 18 16h-4v18H28V38Z"/>
+  <path fill="#174964" d="M37 43h8v14h-8Z"/>
+</svg>

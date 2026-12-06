@@ -69,7 +69,7 @@ def write_page(stage, key, title, headline, description, body):
     directory = link('../', 'Housing reports') if key else link('../', 'Housing Pulse')
     page = f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)} · Housing Pulse</title><meta name="description" content="{escape(description, quote=True)}"><link rel="canonical" href="{canonical}">
-<link rel="stylesheet" href="{base}style.css"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head>
+<link rel="icon" type="image/svg+xml" href="{base}mark.svg"><link rel="stylesheet" href="{base}style.css"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head>
 <body data-tool-id="housing-pulse"><a class="skip" href="#main">Skip to figures</a><header><nav aria-label="Site">{directory} {link('https://coolcode.ca/', 'CoolCode.ca')}</nav>
 <div class="heading"><p class="over">Housing Pulse</p><h1>{escape(headline)}</h1><p>{escape(description)}</p></div></header>
 <main id="main">{body}</main><footer><p>{link(base, 'Open Housing Pulse')} · {link('/report/?tool=housing-pulse', 'Report an issue')}</p></footer></body></html>'''
