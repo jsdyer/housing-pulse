@@ -7,7 +7,7 @@ Compare Halifax and Vancouver for a two-bedroom apartment in the second quarter 
 A separate province-matched panel compares rent CPI, average weekly earnings and all-area housing completions over the same complete calendar years. Use the latest-common-years button for a fully numeric three-way comparison; newer unavailable completions remain gaps.
 Each metro report compares unit types in one quarter, shows available asking and paid rents side by side, and opens the matching selection in the chart. Provincial reports compare complete rent-index and earnings years and date the latest published completion count separately.
 The rent-increase guide covers British Columbia, Alberta, Ontario and Nova Scotia, with the effective-year rate, notice period and lease exceptions. Each province links to its tenancy authority and city-level asking and paid rents.
-Compare monthly BC market and residential transfers by jurisdiction. The City and Township of Langley have separate identifiers. A blank observation stays unavailable.
+Compare monthly BC market and residential transfers by jurisdiction. The City and Township of Langley have separate identifiers. A blank observation stays unavailable. Read asking and paid rent side by side for each matched quarter. Select a quarter to inspect the estimates and their quality flags.
 <!-- /coolcode:guide -->
 
 [Browse metro rent and provincial housing reports](https://coolcode.ca/housing-pulse/records/).

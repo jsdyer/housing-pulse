@@ -1,5 +1,5 @@
 import {el,node,edition,choices,cards,table,chart,pretty,fail} from './ui.mjs';
-import {unpack,period,datesFor} from './model.mjs';
+import {rentPair,unpack,period,datesFor} from './model.mjs';
 let data,status;
 const selected=id=>el(id).value;
 function keepMarket(places,old,fallback) {
@@ -27,6 +27,30 @@ function setPeriods(){
   choices('period',recent.map(d=>[d,period(d,freq)]),all.includes(old)&&hasBoth(old)?old:latest);
   render();
 }
+function rentGaps(metric,kind,places,view){
+  const box=el('pairs');
+  box.replaceChildren();
+  el('gaps').hidden=!['Average asking rent','Average paid rent'].includes(metric);
+  if(el('gaps').hidden)return;
+  const rows=[...view].reverse().flatMap(t=>[...new Set(places)].map(geo=>({
+    geo,t,...rentPair(data.series['Average asking rent'][kind]?.[geo]?.[t],data.series['Average paid rent'][kind]?.[geo]?.[t])
+  })));
+  const max=Math.max(1,...rows.flatMap(r=>[r.a,r.p]).filter(Number.isFinite));
+  const cash=v=>v.toLocaleString('en-CA',{style:'currency',currency:'CAD',maximumFractionDigits:0,minimumFractionDigits:0});
+  const label=(v,flag)=>(Number.isFinite(v)?cash(v):'Unavailable')+(flag?' ['+flag+']':'');
+  for(const {geo,t,a,af,p,pf,gap} of rows){
+    const row=node('article'),track=node('div',undefined,'pair-track');
+    const pick=node('button',period(t,'Quarterly')+' · '+geo);
+    pick.type='button';pick.title='Set the comparison to this quarter';
+    pick.onclick=()=>{el('period').value=t;render();el('period').focus();};
+    for(const [name,v] of [['paid',p],['asking',a]])if(Number.isFinite(v)){
+      const dot=node('i',undefined,name);dot.style.left=100*v/max+'%';track.append(dot);
+    }
+    row.append(pick,track,node('span','Paid '+label(p,pf)+' · Asking '+label(a,af)),
+      node('strong',gap===null?'No comparable pair':cash(gap)+' monthly gap · '+cash(gap*12)+' over 12 months'));
+    box.append(row);
+  }
+}
 function render(){
   const metric=selected('metric'),kind=selected('kind'),a=selected('left'),b=selected('right'),when=selected('period'),info=data.metrics[metric],series=data.series[metric][kind];
   const read=(geo,t)=>unpack(series[geo]?.[t]);
@@ -38,6 +62,7 @@ function render(){
   const months=[...el('period').options].map(o=>o.value).reverse().filter(t=>t<=when);
   const view=selected('window')==='all'?months:months.slice(-Number(selected('window')));
   chart(view.map(t=>period(t,info.frequency)),[view.map(t=>read(a,t)[0]),view.map(t=>read(b,t)[0])],[a,b]);
+  rentGaps(metric,kind,[a,b],view);
   table('table',['Period',a,b],[...view].reverse().map(t=>[period(t,info.frequency),fmt(a,t),fmt(b,t)]));
   const source='https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid='+info.table+'01';el('tablelink').href=source;
   el('credit').textContent=info.table==='46100092'?'Source: Statistics Canada, Quarterly rent statistics, table 46-10-0092-01. E indicates a value to use with caution; F indicates a value too unreliable to publish.':'Adapted from Canada Mortgage and Housing Corporation, '+info.note.split('.')[0]+', '+period(when,info.frequency)+'. This does not constitute an endorsement by Canada Mortgage and Housing Corporation of this product.';

@@ -13,3 +13,8 @@ export function datesFor(from,to,frequency){
   }
   return dates;
 }
+
+export function rentPair(asking,paid) {
+  const [a,af]=unpack(asking),[p,pf]=unpack(paid);
+  return {a,af,p,pf,gap:Number.isFinite(a)&&Number.isFinite(p)?a-p:null};
+}

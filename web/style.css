@@ -21,3 +21,10 @@ nav { padding-block:.7rem; }
 .heading h1 { font-size:clamp(2rem,4.6vw,3.55rem); }
 .heading p { margin:.4rem 0; font-size:1rem; }
 .heading .over { font-size:.78rem; }
+
+#pairs{max-height:27rem;overflow:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1rem;padding:.4rem}
+#pairs article{padding:.6rem;border:1px solid #82949d;border-radius:.4rem;min-width:0}
+#pairs button{white-space:normal;max-width:100%}#pairs strong{display:block}
+.pair-track{position:relative;height:2px;background:#8799a3;margin:1.4rem .6rem}
+.pair-track i{position:absolute;width:.85rem;height:.85rem;transform:translate(-50%,-90%);background:#1674b1;border-radius:50%;border:1px solid currentColor}
+.pair-track .asking{transform:translate(-50%,-10%);background:#ff992e}

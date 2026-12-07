@@ -45,6 +45,7 @@ def main():
                     assert expected in (cards.first if first else cards.last).inner_text()
                 check_card()
                 check_card(False)
+                assert "monthly gap" in page.inner_text("#pairs")
                 page.select_option("#metric","Average paid rent")
                 check_card()
                 page.select_option("#metric","Rental vacancy rate")
