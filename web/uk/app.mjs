@@ -1,4 +1,4 @@
-import {fields,index,period,value,annual,describe,comparison,ranking,catalogSummary} from './model.mjs';
+import {fields,index,period,value,annual,orderedAreas,comparison,ranking,catalogSummary} from './model.mjs';
 import {chart} from './chart.mjs';
 
 const $=id=>document.getElementById(id), val=id=>$(id).value;
@@ -127,7 +127,7 @@ async function load(field,first,second,span,mode,end,t){
     if(token!==request)return;
     if(next.field!==field)throw Error('Mismatched field');
     const old=state;
-    data=next;areas=describe(data);
+    data=next;areas=orderedAreas(data);
     const valid=id=>areas.some(a=>a.id===id);
     const left=valid(first)?first:'E12000007';
     const right=valid(second)?second:(left==='E08000003'?'E12000007':'E08000003');
@@ -174,7 +174,7 @@ function find(){
 }
 function download(){
   const {a,b,field,view}=state;
-  const rows=[['Month',a.name+' ('+a.id+')',b.name+' ('+b.id+')'],
+  const rows=[['Month',a.sourceName+' ('+a.id+')',b.sourceName+' ('+b.id+')'],
     ...view.series.map(r=>[period(r.t),...r.raw]),['UK HPI',field,data.edition],['Source',data.source,''],[data.credit,'','']];
   const csv=rows.map(row=>row.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n');
   const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));

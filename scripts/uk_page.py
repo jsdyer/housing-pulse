@@ -43,9 +43,15 @@ def publish_uk(stage):
     if '{{' in page:
         raise ValueError('Unresolved UK template')
     path.write_text(page)
+    international = stage / 'international/index.html'
+    content = international.read_text()
+    for token in ('CREDIT', 'REPORT'):
+        content = content.replace('{{'+token+'}}', escape(substitutions[token]))
+    international.write_text(content)
     sitemap = stage/'sitemap.xml'
     tree = ET.parse(sitemap)
     ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
-    item = ET.SubElement(tree.getroot(), ns+'url')
-    ET.SubElement(item, ns+'loc').text = 'https://coolcode.ca/housing-pulse/uk/'
+    for route in ('uk', 'international'):
+        item = ET.SubElement(tree.getroot(), ns+'url')
+        ET.SubElement(item, ns+'loc').text = f'https://coolcode.ca/housing-pulse/{route}/'
     tree.write(sitemap,encoding='utf-8',xml_declaration=True)

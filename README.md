@@ -9,6 +9,8 @@ Each metro report compares unit types in one quarter, shows available asking and
 The rent-increase guide covers British Columbia, Alberta, Ontario and Nova Scotia, with the effective-year rate, notice period and lease exceptions. Each province links to its tenancy authority and city-level asking and paid rents.
 Compare monthly BC market and residential transfers by jurisdiction. The City and Township of Langley have separate identifiers. A blank observation stays unavailable. Read asking and paid rent side by side for each matched quarter. Select a quarter to inspect the estimates and their quality flags.
 Open UK prices to compare London and Manchester. Switch to first-time buyers or look for places near £250,000. Move the month slider to see which areas were closest then. Company ownership shows how many rows HM Land Registry reports in its England and Wales files.
+
+Open Canada vs UK to compare changes in new home prices in Vancouver and Glasgow. Try Edinburgh or look for a UK area where prices changed by a similar percentage over the same months.
 <!-- /coolcode:guide -->
 
 [Browse metro rent and provincial housing reports](https://coolcode.ca/housing-pulse/records/).
@@ -54,6 +56,14 @@ Edit `config/context.json` for exact published geographies and first year, then 
 [Compare BC Finance jurisdictions](https://coolcode.ca/housing-pulse/bc-property-transfers/). Set two published municipal or rural jurisdictions, month, and count series, then copy the URL for that comparison. Regional district and municipal codes form the geographic key because a rural code can occur in more than one district. The counts are total market transfers and their residential subset; median FMV uses all market transfers. Source suppression and missing observations display as unavailable.
 
 The monthly workflow runs `python3 scripts/transfers.py`. It discovers official municipal CSVs in each annual BC Finance catalogue edition from 2025 through the present year and records exact source URLs and latest available month in `data/transfer-status.json`. The chart, static Langley example and JSON download use that validated offline edition.
+
+## Canada vs UK
+
+[Compare Vancouver with Glasgow](https://coolcode.ca/housing-pulse/international/) or [try Edinburgh](https://coolcode.ca/housing-pulse/international/?ca=v111955556&uk=S12000036). Pick a Canadian market and a UK area, then adjust either month. Moving the slider inspects individual months. The local area ranking keeps the full window fixed. It sorts UK changes by their absolute distance from the Canadian change and displays the signed UK minus Canada gap in percentage points. Links record both places, period and cursor month. The CSV includes the original monthly figures and changes. The market filter stays in your browser.
+
+The monthly Actions job runs `python3 scripts/new_homes.py` to discover [Statistics Canada table 18-10-0205-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810020501) through [WDS](https://www150.statcan.gc.ca/t1/wds/rest/getFullTableDownloadCSV/18100205/en) and read the [official CSV](https://www150.statcan.gc.ca/n1/tbl/csv/18100205-eng.zip). No key is required. The [saved monthly series](https://coolcode.ca/housing-pulse/data/new-homes.json) uses Statistics Canada vector IDs. Each area has a start month, consecutive monthly values, null gaps, and a list of months with caution flag E. Changes with a flagged baseline or end figure carry the flag. [Statistics Canada Open Licence](https://www.statcan.gc.ca/en/reference/licence). UK new build estimates come from the existing UK HPI NewPrice series below.
+
+Each line starts at 0% in the first shared month, then shows 100 × (current / initial − 1). Canada uses the combined house and land index for new detached, semi-detached and row houses, based on builder prices. The UK uses typical new build prices in whole pounds based on registered sales, including flats. A Canadian metropolitan market may be much larger than a UK local authority. The chart compares nominal changes only. It cannot establish which market is more affordable.
 
 ## UK prices and company ownership
 

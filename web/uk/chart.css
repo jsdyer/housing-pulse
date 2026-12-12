@@ -69,3 +69,13 @@ select,input{width:100%;text-overflow:ellipsis}
  #gap{font-size:.9rem;min-height:2.8rem}
 }
 @media(max-width:440px){#find .markets{grid-template-columns:1fr}.numbers strong:before{width:.7rem;margin-right:.22rem}}
+.edit-markets{display:none}
+#markets{scroll-margin-top:5rem}
+@media(min-width:980px){
+ #chart-panel:has(#ca) #controls:not([hidden]){grid-template-columns:minmax(16rem,26%) minmax(0,1fr)}
+}
+@media(max-width:720px){
+ .edit-markets{display:block;font-size:.88rem}
+ #chart-panel:has(#ca) .markets label:first-child,
+ #chart-panel:has(#ca) .markets label:nth-child(2){grid-column:1/-1}
+}

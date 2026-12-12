@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New home price changes in Canada and the UK · Housing Pulse</title>
+<meta name="description" content="Compare growth in new home prices in Vancouver, Glasgow, Edinburgh and other Canadian and UK markets. Find UK areas with similar price changes over the same months.">
+<link rel="canonical" href="https://coolcode.ca/housing-pulse/international/">
+<link rel="icon" type="image/svg+xml" href="../mark.svg">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../uk/chart.css">
+<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<script type="module" src="./app.mjs"></script>
+</head><body data-tool-id="housing-pulse">
+<a class="skip" href="#main">Skip to comparison</a>
+<header><nav><a href="https://coolcode.ca/">← CoolCode</a><a href="https://github.com/jsdyer/housing-pulse">Code and guide ↗</a></nav>
+<div class="heading"><p class="over">CANADA AND THE UNITED KINGDOM · NEW HOMES</p>
+<h1><a href="../">Housing Pulse</a></h1>
+<p>How have new home prices changed on opposite sides of the Atlantic?</p>
+<div class="market-tabs" role="navigation" aria-label="Housing tools">
+<a href="../">Canada</a><a href="../bc-property-transfers/">BC transfers</a>
+<a href="../uk/">UK prices</a><a href="../uk/#company-files">Company ownership</a>
+<a aria-current="page" href="./">Canada vs UK</a></div></div></header>
+<main id="main">
+<p class="meta" id="edition"></p>
+<section id="chart-panel">
+<h2>Compare changes in new home prices</h2>
+<p id="guide">Both lines start at 0% in the same month. Canada tracks builders’ prices for houses. UK registered sales include flats. <a href="#method">What can I compare?</a></p>
+<p role="status" id="progress">Loading both monthly series…</p>
+<noscript>Turn on JavaScript to compare areas or visit the source tables below.</noscript>
+<div id="examples" class="actionrow chips" hidden>
+<button data-place="v111955556,S12000049">Vancouver vs Glasgow</button>
+<button data-place="v111955556,S12000036">Vancouver vs Edinburgh</button>
+<button data-place="v111955514,E12000007">London vs London</button>
+<button id="random">Surprise me</button><a class="edit-markets" href="#markets">Choose markets and dates ↓</a></div>
+<div id="controls" hidden>
+<div id="markets" class="selectors">
+<div class="markets">
+<label>Canadian market<select id="ca"></select></label>
+<label>UK market<select id="uk"></select></label>
+<label>Chart window<select id="span"><option value="12">1 year</option><option value="36">3 years</option><option value="60" selected>5 years</option><option value="120">10 years</option><option value="240">20 years</option><option value="all">All shared years</option><option value="custom">Custom dates</option></select></label>
+<label>Starting month<select id="first"></select></label>
+<label>Ending month<select id="end"></select></label>
+</div><p id="scope" class="fine"></p>
+<a href="#find">Find similar UK changes ↓</a></div>
+<div class="comparison">
+<div class="numbers" aria-live="polite" id="numbers"></div>
+<p id="gap"></p>
+<div id="plot"></div>
+<div id="month-row"><button id="back" aria-label="Previous month">‹</button>
+<input id="month" type="range" min="0" aria-label="Explore a month in the chart">
+<button id="next" aria-label="Next month">›</button></div>
+<p class="fine" id="dates"></p></div>
+<p class="actionrow"><a id="share" href="./">Link to this comparison</a><button class="text" id="download">Save values as CSV</button><a id="domestic" href="../uk/">Explore UK prices in pounds</a></p>
+<details><summary>Monthly changes and original figures</summary>
+<p class="fine" id="keys"></p><div class="scroll" tabindex="0" aria-label="Monthly figures"><table id="values"></table></div></details>
+</div></section>
+<section id="find" hidden>
+<h2>Where did prices change by a similar amount?</h2>
+<p id="prompt"></p>
+<div class="markets">
+<label>UK area name or code<input type="search" id="q" placeholder="Try Glasgow or Edinburgh"></label>
+<label>Local areas<select id="region"><option value="local">All available</option><option value="E">England</option><option value="S">Scotland</option><option value="W">Wales</option></select></label>
+<label>Sort by<select id="order"><option value="near">Closest change</option><option value="up">Highest change</option><option value="down">Lowest change</option><option value="name">Area name</option></select></label>
+</div>
+<p id="matches" role="status"></p><div id="results" tabindex="0" aria-label="Local UK markets"></div>
+<p class="fine">Only areas with both dates appear. Northern Ireland has a national new build estimate in the market selector above. The source provides no local breakdown for that measure.</p>
+</section>
+<section id="method"><h2>What can I compare?</h2>
+<p>Compare the direction and size of price changes within each market. These percentages cannot tell you where buying a home costs less. There is no currency conversion or inflation adjustment. Market boundaries and the kinds of homes covered differ.</p>
+<p><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810020501">Statistics Canada, table 18-10-0205-01</a> measures new house and land prices together. Builders report prices for comparable detached, semi-detached and row houses. A city name can represent a metropolitan area. The original index equals 100 in December 2016. <a href="https://www23.statcan.gc.ca/imdb/p2sv.pl?Function=getSurvey&amp;SDDS=2310">Survey methods</a> · <a href="https://www.statcan.gc.ca/en/reference/licence">Statistics Canada Open Licence</a>.</p>
+<p>The <a href="{{REPORT}}">UK House Price Index</a> estimates typical new build prices from registered sales, adjusting for the mix of properties. Glasgow and Edinburgh are council areas. Northern Ireland updates quarterly. New build reports lag the main index and recent figures can change. {{CREDIT}} <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Licence terms</a>.</p>
+<p>For each place, divide that month’s index or whole-pound estimate by its value in the first shared month, subtract one and multiply by 100. Gaps stay blank. An asterisk marks Canadian estimates that Statistics Canada advises using with caution.</p>
+<p>CoolCode checks the two sources monthly. Searches stay in this browser. Comparison links include the market codes and dates. <a href="../data/new-homes.json">Canadian snapshot</a> · <a href="../data/uk-status.json">UK release details</a></p>
+</section></main>
+<footer><p><a href="../">Back to Housing Pulse</a> · <a href="https://coolcode.ca/report/?tool=housing-pulse" referrerpolicy="no-referrer">Report an issue</a></p></footer>
+</body></html>

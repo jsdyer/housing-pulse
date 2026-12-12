@@ -1,7 +1,7 @@
 {
   "id": "housing-pulse",
   "title": "Housing Pulse",
-  "description": "Compare Canadian rents, construction and BC transfers, or explore UK house prices and sales by area.",
+  "description": "Compare Canadian rents, construction and BC transfers, explore UK prices or track new home price growth across both countries.",
   "category": "money",
   "tags": [
     "housing",
@@ -12,7 +12,12 @@
     "UK house prices",
     "HM Land Registry",
     "first-time buyers",
-    "company ownership"
+    "company ownership",
+    "new home prices",
+    "Canada vs UK",
+    "Glasgow",
+    "Edinburgh",
+    "Vancouver"
   ],
   "icon": "building-2",
   "url": "/housing-pulse/",
@@ -21,7 +26,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Canadian surveys and BC transfer counts retain their original geography and dates. The UK House Price Index supplies area prices and sales. Company ownership files are compared by total row counts for England and Wales.",
+    "detail": "Canadian surveys, BC transfers and UK prices retain their original areas and dates. New home price changes use matching months. Company file totals cover England and Wales.",
     "cadence": "Monthly",
     "probes": [
       {
@@ -86,6 +91,19 @@
           "checked_at"
         ],
         "label": "England and Wales company file totals checked"
+      },
+      {
+        "url": "https://coolcode.ca/housing-pulse/data/new-homes.json",
+        "path": [
+          "checked_at"
+        ],
+        "label": "Canadian new home prices checked",
+        "count_at": {
+          "path": [
+            "count"
+          ],
+          "unit": "markets and regions"
+        }
       }
     ]
   },

@@ -40,6 +40,7 @@ jobs:
           python3 scripts/refresh.py
           python3 scripts/refresh_context.py
           python3 scripts/transfers.py
+          python3 scripts/new_homes.py
       - name: Refresh the public UK House Price Index
         if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
         run: python3 scripts/uk_hpi.py

@@ -155,6 +155,30 @@ def main():
                     probe.reload()
                     probe.locator("#plot svg").wait_for()
                     assert probe.input_value("#metric") == "FlatPrice"
+                    assert "Edinburgh" in probe.inner_text("#numbers") and "Glasgow" in probe.inner_text("#numbers")
+                    probe.get_by_role("link", name="Canada vs UK", exact=True).click()
+                    probe.locator("#plot svg").wait_for()
+                    assert "Vancouver" in probe.inner_text("#numbers") and "Glasgow" in probe.inner_text("#numbers")
+                    assert probe.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                    probe.screenshot(path=str(screenshots / f"international-{width}.png"))
+                    probe.select_option("#end","2026-07")
+                    probe.select_option("#first","2021-07")
+                    probe.select_option("#region","S")
+                    assert probe.locator(".match").count() == 32
+                    probe.locator("#q").fill("Edinburg")
+                    probe.get_by_role("button", name="Compare with Edinburgh").click()
+                    assert "uk=S12000036" in probe.url
+                    assert probe.input_value("#first") == "2021-07"
+                    probe.locator("#back").click()
+                    assert "month=2026-06" in probe.url
+                    probe.reload()
+                    probe.locator("#plot svg").wait_for()
+                    assert probe.input_value("#month") == "59"
+                    assert "Edinburgh" in probe.inner_text("#numbers")
+                    with probe.expect_download() as saved:
+                        probe.locator("#download").click()
+                    csv = saved.value.path().read_text()
+                    assert "City of Edinburgh" in csv and "1810020501" in csv and uk["credit"] in csv
                     assert probe.evaluate("document.documentElement.scrollWidth <= innerWidth")
                     probe.close()
                 assert not errors, errors

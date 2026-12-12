@@ -17,7 +17,7 @@
 <div class="market-tabs" role="navigation" aria-label="Housing tools">
 <a href="../">Canada</a><a href="../bc-property-transfers/">BC transfers</a>
 <a href="#prices" id="prices-link" aria-current="page">UK prices</a>
-<a href="#company-files" id="company-link">Company ownership</a></div></div></header>
+<a href="#company-files" id="company-link">Company ownership</a><a href="../international/">Canada vs UK</a></div></div></header>
 <main id="main">
 <div id="market">
 <p class="meta">UK House Price Index · {{AREAS}} areas · {{EDITION}} edition · Checked {{CHECK}} UTC</p>
@@ -26,7 +26,7 @@
 <p id="guide">In {{EDITION}}, the estimated average price was {{LONDON}} in London and {{MANCHESTER}} in Manchester.</p>
 <div class="actionrow chips" id="examples">
 <button data-example="homes">London vs Manchester</button>
-<button data-example="flats">Scottish flats</button>
+<button data-example="flats">Edinburgh vs Glasgow · flats</button>
 <button data-example="nations">Belfast vs Cardiff</button>
 <button data-example="long">Back to 1968</button>
 <button id="random">Surprise me</button></div>
@@ -60,7 +60,7 @@
 <section id="find" hidden><h2>Find your next comparison</h2>
 <p id="prompt"></p>
 <div class="markets">
-<label>Area name or code<input type="search" id="q" placeholder="Try Bristol or E09"></label>
+<label>Area name or code<input type="search" id="q" placeholder="Glasgow, Scotland or E09"></label>
 <label>Location<select id="region"><option value="local">All local areas</option><option value="E">England</option><option value="W">Wales</option><option value="S">Scotland</option><option value="N">Northern Ireland</option><option value="all">All places and regions</option></select></label>
 <label>Order by<select id="order"><option value="near">Closest to a value</option><option value="up">Largest annual rise</option><option value="down">Largest annual fall</option><option value="small">Lowest value</option><option value="big">Highest value</option><option value="name">Name</option></select></label>
 <label id="target-label"><span id="units">Target (£)</span><input id="target" type="number" value="250000" min="0" max="100000000" step="any"></label>

@@ -16,10 +16,13 @@ export function index(s){
 export function describe(data){
   return Object.entries(data.areas).map(([id,a])=>{
     const start=index(a.start);
-    return {id,name:a.name,values:a.values,start,last:start+a.values.length-1,
-      local:/^(E0[6-9]|N09|W06|S12)/.test(id),key:fold(a.name+' '+id)};
+    const scottish=id.startsWith('S12');
+    const name=scottish ? a.name.replace(/^City of /,'')+' · Scotland' : a.name;
+    return {id,name,sourceName:a.name,caution:a.caution??[],values:a.values,start,last:start+a.values.length-1,
+      local:/^(E0[6-9]|N09|W06|S12)/.test(id),key:fold(name+' '+a.name+' '+id+(id==='S12000036'?' edinbrough edinborough':''))};
   });
 }
+export const orderedAreas=data=>describe(data).sort((a,b)=>a.name.localeCompare(b.name,'en'));
 export const value=(a,t)=>a.values[t-a.start]??null;
 export const change=(v,base)=>v==null||base==null||!base?null:100*(v/base-1);
 export const annual=(a,t)=>change(value(a,t),value(a,t-12));
