@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UK house prices by area and property type · Housing Pulse</title>
+<meta name="description" content="Explore local UK house prices, first-time buyer estimates and sales volume. Compare two places over time or find areas near a price in pounds.">
+<link rel="canonical" href="https://coolcode.ca/housing-pulse/uk/">
+<link rel="icon" type="image/svg+xml" href="../mark.svg">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="./chart.css">
+<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<script type="module" src="./app.mjs"></script>
+</head><body data-tool-id="housing-pulse">
+<a class="skip" href="#main">Skip to comparison</a>
+<header><nav><a href="https://coolcode.ca/">← CoolCode</a><a href="https://github.com/jsdyer/housing-pulse">Code and guide ↗</a></nav>
+<div class="heading"><p class="over">UNITED KINGDOM · HM LAND REGISTRY</p>
+<h1><a href="../">Housing Pulse</a></h1>
+<p>Compare two places over time or find local areas near a price you choose.</p>
+<div class="market-tabs" role="navigation" aria-label="Housing tools">
+<a href="../">Canada</a><a href="../bc-property-transfers/">BC transfers</a>
+<a href="#prices" id="prices-link" aria-current="page">UK prices</a>
+<a href="#company-files" id="company-link">Company ownership</a></div></div></header>
+<main id="main">
+<div id="market">
+<p class="meta">UK House Price Index · {{AREAS}} areas · {{EDITION}} edition · Checked {{CHECK}} UTC</p>
+<section id="chart-panel">
+<h2>How did the two markets change?</h2>
+<p id="guide">In {{EDITION}}, the estimated average price was {{LONDON}} in London and {{MANCHESTER}} in Manchester.</p>
+<div class="actionrow chips" id="examples">
+<button data-example="homes">London vs Manchester</button>
+<button data-example="flats">Scottish flats</button>
+<button data-example="nations">Belfast vs Cardiff</button>
+<button data-example="long">Back to 1968</button>
+<button id="random">Surprise me</button></div>
+<p id="progress" role="status">Loading the UK price series…</p>
+<noscript><style>#companies{display:block}</style>Turn on JavaScript to change areas or download the full source file below. <a href="#company-files">See the company file counts</a>.</noscript>
+<div id="controls" hidden>
+<div class="selectors" id="options">
+<div class="markets">
+<label>First area<select id="a"></select></label>
+<label>Second area<select id="b"></select></label>
+<label>Measure<select id="metric"></select></label>
+</div>
+<div class="markets sliders">
+<label>Chart window<select id="window"><option value="12">1 year</option><option value="60" selected>5 years</option><option value="120">10 years</option><option value="240">20 years</option><option value="all">All available years</option></select></label>
+<label>Display<select id="mode"><option value="level">Published figures</option><option value="growth">Change since start (%)</option></select></label>
+<label>Ending month<select id="end"></select></label>
+</div>
+<p class="fine" id="scope"></p></div>
+<div class="comparison">
+<div class="numbers" aria-live="polite" id="numbers"></div>
+<p id="gap"></p>
+<div id="plot"></div>
+<div id="month-row"><button id="back" aria-label="Previous month">‹</button>
+<input id="month" type="range" aria-label="Explore a month in the chart">
+<button id="next" aria-label="Next month">›</button></div>
+<p class="fine" id="dates"></p></div>
+<p class="actionrow"><a id="share" href="./">Link to this comparison</a><button class="text" id="download">Save values as CSV</button><a href="#find">Find an area</a></p>
+<details><summary>Monthly figures and source columns</summary>
+<p id="keys" class="fine"></p><div class="scroll" tabindex="0" aria-label="Monthly figures"><table id="values"></table></div></details>
+</div></section>
+<section id="find" hidden><h2>Find your next comparison</h2>
+<p id="prompt"></p>
+<div class="markets">
+<label>Area name or code<input type="search" id="q" placeholder="Try Bristol or E09"></label>
+<label>Location<select id="region"><option value="local">All local areas</option><option value="E">England</option><option value="W">Wales</option><option value="S">Scotland</option><option value="N">Northern Ireland</option><option value="all">All places and regions</option></select></label>
+<label>Order by<select id="order"><option value="near">Closest to a value</option><option value="up">Largest annual rise</option><option value="down">Largest annual fall</option><option value="small">Lowest value</option><option value="big">Highest value</option><option value="name">Name</option></select></label>
+<label id="target-label"><span id="units">Target (£)</span><input id="target" type="number" value="250000" min="0" max="100000000" step="any"></label>
+</div><p id="matches" role="status"></p>
+<div id="results" tabindex="0" aria-label="Matching areas"></div>
+<p class="fine">Each row represents an area average or sales count. The closest price is an estimate across properties in the area. It does not guarantee a home is available at that price.</p></section>
+<section class="sources"><h2>Where these numbers come from</h2>
+<p>The <a href="{{REPORT}}">UK House Price Index</a> estimates the price of a typical home from registered sales, accounting for the mix of properties sold. Prices are in pounds at the time, without adjusting for inflation. Sales volumes count transactions and usually lag prices. The most recent figures can be revised, especially in smaller areas.</p>
+<p>Northern Ireland publishes prices quarterly, so a value may repeat across three months. Historic estimates before 1995 in England and Wales, 2004 in Scotland and 2005 in Northern Ireland use a reconstructed series. A blank is an unavailable figure. Comparison percentages use the displayed whole-pound or count values and may differ from the published index changes.</p>
+<p><a href="{{SOURCE}}">Full official CSV</a> · <a href="https://www.gov.uk/government/publications/about-the-uk-house-price-index/about-the-uk-house-price-index">Methods and revisions</a> · <a href="../data/uk-status.json">Release details</a></p>
+<p>{{CREDIT}} <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Licence terms</a>.</p>
+<p>Area searches and target amounts stay in this browser. Shared links include the two area codes, measure and chart settings. Comparisons load saved monthly files from CoolCode.</p>
+</section></div>
+<div id="companies">
+<section><h2>Company ownership in England and Wales</h2>
+<p>How big are the two property registers? Compare the number of rows in the full files for UK and overseas companies. Land and commercial property are included alongside homes.</p>
+<p class="meta">HM Land Registry · Checked {{CATCHECK}} UTC</p>
+<div id="edition-control" hidden><label>File release<select id="company-month"></select></label>
+<div id="company-numbers" class="numbers"></div><p id="history-change"></p></div>
+<div class="scroll" tabindex="0" aria-label="Ownership file editions"><table><caption>Complete file row counts by release month</caption>
+<thead><tr><th scope="col">File release</th><th scope="col">UK companies</th><th scope="col">Overseas companies</th></tr></thead>
+<tbody>{{HISTORY}}</tbody></table></div>
+<p>Each release covers the preceding month. A company may hold several titles and a title can cover more than one address. Row counts cannot tell us how many homes were bought, the number of companies or what share of homes they own.</p>
+<p>CoolCode keeps only the full file counts and release months from the <a href="https://use-land-property-data.service.gov.uk/api-documentation">catalogue API</a>. It checks for new editions every month. It never downloads addresses or title files.</p>
+<p><a href="https://use-land-property-data.service.gov.uk/datasets/ccod">UK company data</a> · <a href="https://use-land-property-data.service.gov.uk/datasets/ocod">Overseas company data</a> · <a href="../data/uk-catalogue.json">Saved counts</a></p>
+<p class="fine">Information produced by HM Land Registry. © Crown copyright {{YEAR}}</p></section></div>
+</main><footer><p><a href="../">Back to Housing Pulse</a> · <a href="https://coolcode.ca/report/?tool=housing-pulse" referrerpolicy="no-referrer">Report an issue</a></p></footer></body></html>

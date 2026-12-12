@@ -1,14 +1,18 @@
 {
   "id": "housing-pulse",
   "title": "Housing Pulse",
-  "description": "Compare Canadian rents, earnings, construction and monthly BC property transfers by jurisdiction.",
+  "description": "Compare Canadian rents, construction and BC transfers, or explore UK house prices and sales by area.",
   "category": "money",
   "tags": [
     "housing",
     "rent",
     "vacancy",
     "construction",
-    "CMHC"
+    "CMHC",
+    "UK house prices",
+    "HM Land Registry",
+    "first-time buyers",
+    "company ownership"
   ],
   "icon": "building-2",
   "url": "/housing-pulse/",
@@ -17,7 +21,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "CMHC housing surveys and Statistics Canada rent CPI, earnings and rent estimates retain exact geography and observation dates. Measures include BC Finance municipal market and residential transfer counts by month.",
+    "detail": "Canadian surveys and BC transfer counts retain their original geography and dates. The UK House Price Index supplies area prices and sales. Company ownership files are compared by total row counts for England and Wales.",
     "cadence": "Monthly",
     "probes": [
       {
@@ -62,6 +66,26 @@
           ],
           "unit": "jurisdiction and regional district pairs"
         }
+      },
+      {
+        "url": "https://coolcode.ca/housing-pulse/data/uk-status.json",
+        "path": [
+          "checked_at"
+        ],
+        "label": "UK house prices checked",
+        "count_at": {
+          "path": [
+            "areas"
+          ],
+          "unit": "UK areas"
+        }
+      },
+      {
+        "url": "https://coolcode.ca/housing-pulse/data/uk-catalogue.json",
+        "path": [
+          "checked_at"
+        ],
+        "label": "England and Wales company file totals checked"
       }
     ]
   },

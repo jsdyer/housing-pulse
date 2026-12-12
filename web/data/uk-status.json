@@ -1,0 +1,28 @@
+{
+  "checked_at": "2026-12-12T08:27:29+00:00",
+  "first": "1968-04",
+  "edition": "2026-09",
+  "areas": 405,
+  "observations": 152730,
+  "credit": "Contains HM Land Registry data © Crown copyright and database right 2020. This data is licensed under the Open Government Licence v3.0.",
+  "source": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/UK-HPI-full-file-2026-09.csv",
+  "report": "https://www.gov.uk/government/statistical-data-sets/uk-house-price-index-data-downloads-september-2026",
+  "fields": {
+    "AveragePrice": 405,
+    "DetachedPrice": 393,
+    "SemiDetachedPrice": 393,
+    "TerracedPrice": 394,
+    "FlatPrice": 394,
+    "FTBPrice": 392,
+    "FOOPrice": 392,
+    "CashPrice": 392,
+    "MortgagePrice": 392,
+    "NewPrice": 394,
+    "OldPrice": 394,
+    "SalesVolume": 405,
+    "CashSalesVolume": 392,
+    "MortgageSalesVolume": 392,
+    "NewSalesVolume": 394,
+    "OldSalesVolume": 394
+  }
+}

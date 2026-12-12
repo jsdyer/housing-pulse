@@ -116,6 +116,44 @@ def main():
                 assert probe.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 probe.screenshot(path=str(ROOT / "browser-checks" / "bc-property-transfers-mobile.png"))
                 probe.close()
+                uk = json.loads((ROOT / "dist/data/uk/AveragePrice.json").read_text())
+                registry = json.loads((ROOT / "dist/data/uk-catalogue.json").read_text())
+                last = max(registry['ccod'].keys() & registry['ocod'].keys())
+                for width in (320, 1280):
+                    probe = browser.new_page(viewport={"width": width, "height": 960})
+                    probe.on("pageerror", lambda error: errors.append(str(error)))
+                    probe.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
+                    probe.get_by_role("link", name="UK prices", exact=True).click()
+                    probe.locator("#plot svg").wait_for()
+                    london = uk['areas']['E12000007']['values'][-1]
+                    assert f"£{london:,}" in probe.inner_text("#numbers")
+                    assert probe.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                    probe.screenshot(path=str(screenshots / f"uk-prices-{width}.png"))
+                    probe.locator("#back").click()
+                    probe.locator("#next").click()
+                    assert f"£{london:,}" in probe.inner_text("#numbers")
+                    probe.locator("#q").fill("Cardiff")
+                    probe.get_by_role("button", name="First area, Cardiff").click()
+                    assert "a=W06000015" in probe.url
+                    with probe.expect_download() as saved:
+                        probe.locator("#download").click()
+                    csv = saved.value.path().read_text()
+                    assert uk["credit"] in csv and uk["source"] in csv and "Cardiff" in csv
+                    probe.locator("#company-link").click()
+                    probe.locator("#company-numbers article").first.wait_for()
+                    for key in ("ccod", "ocod"):
+                        assert f"{registry[key][last]:,}" in probe.inner_text("#company-numbers")
+                    assert probe.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                    probe.locator("#prices-link").click()
+                    assert "Cardiff" in probe.inner_text("#numbers")
+                    probe.locator('[data-example="flats"]').click()
+                    probe.wait_for_url("**/*metric=FlatPrice*")
+                    probe.reload()
+                    probe.locator("#plot svg").wait_for()
+                    assert probe.input_value("#metric") == "FlatPrice"
+                    assert probe.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                    probe.close()
+                assert not errors, errors
                 browser.close()
             print("Browser checks passed: project subpath, published values, filters and mobile layout")
         finally:

@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: '27 8 20 * *'
   workflow_dispatch:
+    inputs:
+      uk_only:
+        description: "Refresh only UK data and retain the saved Canadian releases"
+        type: boolean
+        default: false
 concurrency:
   group: housing-pulse-publication
   cancel-in-progress: false
@@ -30,11 +35,19 @@ jobs:
         with:
           node-version: '24'
       - name: Retrieve and check source files
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.uk_only)
         run: |
           python3 scripts/refresh.py
           python3 scripts/refresh_context.py
           python3 scripts/transfers.py
+      - name: Refresh the public UK House Price Index
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        run: python3 scripts/uk_hpi.py
+      - name: Check public company file counts
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        env:
+          UK_LAND_REGISTRY_API_KEY: ${{ secrets.UK_LAND_REGISTRY_API_KEY }}
+        run: python3 scripts/uk_registry.py
       - name: Test the application
         run: node --test tests/*.test.mjs
       - name: Test the builder
