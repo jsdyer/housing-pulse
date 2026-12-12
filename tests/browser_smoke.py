@@ -115,6 +115,10 @@ def main():
                 assert 'right=25-787' in probe.url
                 assert probe.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 probe.screenshot(path=str(ROOT / "browser-checks" / "bc-property-transfers-mobile.png"))
+                assert probe.locator('.market-tabs [aria-current="page"]').inner_text() == "BC transfers"
+                probe.get_by_role('link', name="Company ownership").click()
+                probe.locator('#company-numbers article').first.wait_for()
+                assert probe.locator('.market-tabs [aria-current="page"]').inner_text() == "Company ownership"
                 probe.close()
                 uk = json.loads((ROOT / "dist/data/uk/AveragePrice.json").read_text())
                 registry = json.loads((ROOT / "dist/data/uk-catalogue.json").read_text())
