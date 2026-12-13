@@ -51,7 +51,7 @@ def publish_uk(stage):
     sitemap = stage/'sitemap.xml'
     tree = ET.parse(sitemap)
     ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
-    for route in ('uk', 'international'):
+    for route in ('uk', 'international', 'sales'):
         item = ET.SubElement(tree.getroot(), ns+'url')
         ET.SubElement(item, ns+'loc').text = f'https://coolcode.ca/housing-pulse/{route}/'
     tree.write(sitemap,encoding='utf-8',xml_declaration=True)

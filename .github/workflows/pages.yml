@@ -44,6 +44,9 @@ jobs:
       - name: Refresh the public UK House Price Index
         if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
         run: python3 scripts/uk_hpi.py
+      - name: Refresh address-free residential sale examples
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        run: node scripts/sales.mjs
       - name: Check public company file counts
         if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
         env:

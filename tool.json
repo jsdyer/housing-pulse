@@ -1,7 +1,7 @@
 {
   "id": "housing-pulse",
   "title": "Housing Pulse",
-  "description": "Compare Canadian rents, construction and BC transfers, explore UK prices or track new home price growth across both countries.",
+  "description": "Compare Canadian rents, construction and BC transfers. Explore UK price trends and individual home sales in England and Wales.",
   "category": "money",
   "tags": [
     "housing",
@@ -17,7 +17,12 @@
     "Canada vs UK",
     "Glasgow",
     "Edinburgh",
-    "Vancouver"
+    "Vancouver",
+    "price paid",
+    "property sales",
+    "street history",
+    "postcodes",
+    "England and Wales"
   ],
   "icon": "building-2",
   "url": "/housing-pulse/",
@@ -25,8 +30,8 @@
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "snapshot",
-    "detail": "Canadian surveys, BC transfers and UK prices retain their original areas and dates. New home price changes use matching months. Company file totals cover England and Wales.",
+    "mode": "mixed",
+    "detail": "Monthly snapshots cover Canadian housing, BC transfers, UK prices and six postcode examples. Search HM Land Registry live for residential sales in England and Wales from 1995.",
     "cadence": "Monthly",
     "probes": [
       {

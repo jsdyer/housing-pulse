@@ -180,6 +180,49 @@ def main():
                     csv = saved.value.path().read_text()
                     assert "City of Edinburgh" in csv and "1810020501" in csv and uk["credit"] in csv
                     assert probe.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                    probe.get_by_role("link", name="England & Wales sales", exact=True).click()
+                    probe.locator("#rows button").first.wait_for()
+                    assert probe.locator(".market-tabs [aria-current]").inner_text() == "England & Wales sales"
+                    assert "York" in probe.inner_text("#title")
+                    assert probe.locator("#trail a").count() > 1
+                    assert "landregistry.data.gov.uk/landregistry/query" in probe.locator("#trail a").first.get_attribute("href")
+                    assert probe.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                    probe.screenshot(path=str(screenshots / f"sales-{width}.png"))
+                    probe.locator('[data-key="cardiff"]').click()
+                    assert "example=cardiff" in probe.url
+                    probe.select_option("#metric","count")
+                    probe.locator("#plot button:enabled").first.click()
+                    assert probe.locator("#all").is_visible()
+                    probe.locator("#all").click()
+                    probe.locator("#next").click()
+                    assert "21–" in probe.inner_text("#page")
+                    probe.locator("#rows button").first.click()
+                    assert probe.locator("#group option:checked").inner_text().startswith(probe.inner_text("#rows tr.selected button"))
+                    probe.fill("#term","none found")
+                    assert probe.is_visible("#empty")
+                    probe.click("#clear")
+                    assert probe.is_visible("#ledger")
+                    raw = {
+                        "r": "http://landregistry.data.gov.uk/data/ppi/transaction/ffffffff-0000-0000-0000-000000000001/current",
+                        "a": "http://landregistry.data.gov.uk/data/ppi/address/abcdef",
+                        "category": "standardPricePaidTransaction", "price": "125000",
+                        "date": "2014-12-19", "type": "terraced", "tenure": "freehold", "new": "false",
+                        "street": "TEST ROAD", "house": "17", "town": "TEST", "postcode": "AB1 2CD",
+                    }
+                    reply = {"results": {"bindings": [{k: {"value": v} for k, v in raw.items()}]}}
+                    probe.route("https://landregistry.data.gov.uk/landregistry/query**",
+                                lambda route: route.fulfill(json=reply, headers={"Access-Control-Allow-Origin": "*"}))
+                    probe.select_option("#mode","street")
+                    probe.fill("#street","Test Road")
+                    probe.fill("#town","Test")
+                    probe.click("#go")
+                    probe.locator("#forget").wait_for()
+                    assert "TEST ROAD" in probe.inner_text("#title") and "?" not in probe.url
+                    assert "17 TEST ROAD" in probe.inner_text("#rows")
+                    assert "£125,000" in probe.inner_text("#median")
+                    assert probe.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                    probe.click("#forget")
+                    assert probe.input_value("#town") == "" and probe.locator("#rows tr").count() == 0
                     probe.close()
                 assert not errors, errors
                 browser.close()

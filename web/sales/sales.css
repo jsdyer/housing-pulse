@@ -1,0 +1,334 @@
+[hidden] {
+  display: none !important;
+}
+h1 a {
+  text-decoration: none;
+  color: inherit;
+}
+:where(section, article) {
+  scroll-margin-top: 6rem;
+}
+main {
+  font-variant-numeric: tabular-nums;
+  padding-top: 0.25rem;
+}
+main p {
+  margin: 0.6rem 0;
+}
+button:hover {
+  background: #0a3a52;
+}
+button:disabled {
+  cursor: default;
+}
+section.find {
+  padding-block: 1.25rem;
+}
+.query,
+.filters {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) minmax(10rem, 1.5fr) auto;
+  align-items: end;
+  gap: 0.7rem;
+}
+.query.street {
+  grid-template-columns: 1fr 1.15fr 1fr auto;
+}
+.filters {
+  grid-template-columns: 0.7fr 0.7fr 1.5fr 1fr 1.2fr;
+}
+input,
+select {
+  width: 100%;
+  text-overflow: ellipsis;
+}
+#postcode {
+  text-transform: uppercase;
+}
+.chips {
+  gap: 0.4rem;
+  font-size: 0.88rem;
+}
+.chips button,
+#clear,
+#all,
+#showAll,
+#forget,
+.address {
+  border: 1px solid #85aab8;
+  color: var(--accent);
+  background: #f2f8fb;
+  font-weight: 600;
+  padding: 0.42rem 0.68rem;
+}
+.chips button {
+  border-radius: 2rem;
+}
+.chips button[aria-pressed="true"],
+#rows tr.selected button {
+  background: var(--accent);
+  color: white;
+}
+.chips button:hover,
+#clear:hover,
+#all:hover,
+#showAll:hover,
+#forget:hover,
+.address:hover {
+  border-color: var(--accent);
+}
+#status:empty {
+  display: none;
+}
+#status,
+#empty,
+#partial {
+  color: #7d401f;
+  font-weight: 600;
+}
+#viewer {
+  margin-top: 1.6rem;
+}
+#title {
+  overflow-wrap: anywhere;
+}
+.narrow {
+  align-items: end;
+  margin: 0.7rem 0 1rem;
+}
+.narrow label {
+  flex: 1;
+  max-width: 24rem;
+}
+.narrow a {
+  align-self: center;
+}
+.stats {
+  display: grid;
+  grid-template-columns: 0.8fr 1fr 1.5fr 1.15fr;
+  gap: 1px;
+  background: var(--rule);
+  border-block: 1px solid var(--rule);
+  margin-bottom: 1.4rem;
+}
+.stats div {
+  background: var(--wash);
+  padding: 0.8rem;
+}
+.stats small,
+.stats strong {
+  display: block;
+}
+.stats small {
+  font-weight: 550;
+  color: var(--muted);
+}
+.stats strong {
+  font-size: clamp(1.05rem, 1.95vw, 1.47rem);
+  letter-spacing: -0.03em;
+}
+.panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(17rem, 1fr);
+  gap: 1.4rem;
+}
+h3 {
+  font:
+    600 1.4rem Georgia,
+    serif;
+  margin: 0;
+}
+#plot {
+  display: flex;
+  height: 12rem;
+  gap: 3px;
+  align-items: stretch;
+  background: repeating-linear-gradient(
+    to top,
+    #d7e5ec 0 1px,
+    transparent 1px 25%
+  );
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+}
+#plot button {
+  flex: 1 1 0%;
+  max-width: 6rem;
+  display: flex;
+  align-items: end;
+  background: none;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  min-width: 0;
+}
+#plot button span {
+  display: block;
+  width: 100%;
+  background: var(--accent);
+  border-radius: 0.24rem 0.24rem 0 0;
+  min-height: 3px;
+}
+#plot button[aria-pressed="true"] span {
+  background: #b05423;
+}
+#plot button:hover:not(:disabled) {
+  background: #1c769b22;
+}
+#plot button:disabled {
+  opacity: 1;
+}
+#axis {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.35rem 0 0.8rem;
+}
+.yearinfo {
+  border-left: 3px solid #b05423;
+  padding-left: 0.8rem;
+  min-height: 5.7rem;
+}
+.yearinfo .actionrow,
+.paginate {
+  margin-top: 0.8rem;
+}
+#history {
+  background: #f1f6f8;
+  padding: 1rem;
+  border-top: 3px solid var(--accent);
+}
+#history label {
+  margin: 0.7rem 0;
+}
+#delta {
+  font-weight: 600;
+}
+#trail {
+  display: grid;
+  gap: 0.4rem;
+  max-height: 16rem;
+  overflow: auto;
+  padding: 4px;
+}
+#trail a {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+  text-decoration: none;
+  padding: 0.42rem;
+}
+#trail a:hover {
+  text-decoration: underline;
+}
+#trail a i {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: #b4d8e4;
+}
+#ledgerTitle {
+  margin: 0;
+}
+table {
+  font-size: 0.92rem;
+}
+td:nth-child(2) {
+  font-weight: 700;
+}
+td button {
+  text-align: left;
+  word-break: break-word;
+}
+td a {
+  white-space: nowrap;
+}
+#rows tr.selected {
+  background: #f2f8fb;
+}
+@media (max-width: 880px) {
+  .panels {
+    grid-template-columns: 1fr;
+  }
+  .query.street,
+  .filters,
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .filters label:nth-child(5) {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 620px) {
+  .heading .market-tabs a {
+    font-size: 0.8rem;
+    padding: 0.38rem;
+  }
+  .query,
+  .query.street {
+    grid-template-columns: 1fr;
+  }
+  .narrow label {
+    max-width: none;
+    flex-basis: 100%;
+  }
+  .sectionhead {
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .stats div {
+    padding: 0.5rem;
+  }
+  .stats strong {
+    font-size: 1.1rem;
+  }
+  #plot {
+    gap: 2px;
+    height: 9rem;
+  }
+  #history {
+    padding: 0.7rem;
+  }
+  #ledger .scroll {
+    max-height: none;
+    overflow: visible;
+  }
+  #ledger thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #ledger table,
+  #ledger tbody {
+    display: block;
+  }
+  #ledger tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.2rem;
+    border-top: 1px solid var(--rule);
+    padding: 0.6rem 0.2rem;
+  }
+  #ledger td {
+    border: 0;
+    padding: 0.1rem;
+  }
+  #ledger td:nth-child(2) {
+    text-align: right;
+  }
+  #ledger td:nth-child(3) {
+    grid-column: 1/-1;
+  }
+  #ledger td:last-child {
+    grid-column: 1/-1;
+  }
+  .paginate {
+    font-size: 0.85rem;
+    gap: 0.4rem;
+  }
+}

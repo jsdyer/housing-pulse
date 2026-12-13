@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Property sale history in England and Wales · Housing Pulse</title>
+    <meta
+      name="description"
+      content="Look up HM Land Registry residential sales by postcode or street and town in England and Wales. Track recorded prices for the same address since 1995."
+    />
+    <link rel="canonical" href="https://coolcode.ca/housing-pulse/sales/" />
+    <link rel="icon" type="image/svg+xml" href="../mark.svg" />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="./sales.css" />
+    <script
+      defer
+      src="/assets/tool-metrics.js"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body data-tool-id="housing-pulse">
+    <a class="skip" href="#main">Skip to sales</a>
+    <header>
+      <nav>
+        <a href="https://coolcode.ca/">← CoolCode</a
+        ><a href="https://github.com/jsdyer/housing-pulse">Code and guide ↗</a>
+      </nav>
+      <div class="heading">
+        <p class="over">ENGLAND AND WALES · HM LAND REGISTRY</p>
+        <h1><a href="../">Housing Pulse</a></h1>
+        <p>
+          How much did a home sell for last time? Explore recorded residential
+          sales dating back to 1995.
+        </p>
+        <div class="market-tabs" role="navigation" aria-label="Housing tools">
+          <a href="../">Canada</a
+          ><a href="../bc-property-transfers/">BC transfers</a>
+          <a href="../uk/">UK prices</a
+          ><a href="./" aria-current="page">England &amp; Wales sales</a>
+          <a href="../uk/#company-files">Company ownership</a
+          ><a href="../international/">Canada vs UK</a>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <noscript
+        ><p>
+          Enable JavaScript to explore these sales or use the
+          <a href="https://landregistry.data.gov.uk/app/ppd/"
+            >HM Land Registry search</a
+          >.
+        </p></noscript
+      >
+      <section class="find">
+        <h2>Find a sale</h2>
+        <form id="form" autocomplete="off">
+          <div class="query">
+            <label
+              >Search by<select id="mode">
+                <option value="code">Full postcode</option>
+                <option value="street">Street and town</option>
+              </select></label
+            >
+            <label id="byCode"
+              >Postcode<input
+                id="postcode"
+                placeholder="YO23 1AL"
+                maxlength="12"
+                required
+            /></label>
+            <label id="byStreet" hidden
+              >Street name<input
+                id="street"
+                placeholder="Prices Lane"
+                maxlength="90"
+                disabled
+            /></label>
+            <label id="byTown" hidden
+              >Postal town<input
+                id="town"
+                placeholder="York"
+                maxlength="90"
+                disabled
+            /></label>
+            <button type="submit" id="go">Look up sales</button>
+          </div>
+          <p class="fine" id="privacy">
+            Select “Look up sales” to send your postcode or street and town to
+            HM Land Registry. Filter by house or flat number locally below. The
+            app keeps your search out of the page URL and browser storage.
+          </p>
+        </form>
+        <div class="actionrow chips" id="examples"><b>Saved examples</b></div>
+        <p role="status" id="status">Loading example sales…</p>
+      </section>
+      <div id="viewer" hidden>
+        <div class="sectionhead">
+          <div>
+            <p class="meta" id="edition"></p>
+            <h2 id="title"></h2>
+          </div>
+          <div class="actionrow">
+            <a id="share">Link to example</a
+            ><a id="official" target="_blank" rel="noopener noreferrer"
+              >Official results ↗</a
+            ><button id="forget" hidden>Clear live search</button>
+          </div>
+        </div>
+        <p class="fine" id="sourceNote"></p>
+        <div id="partial" hidden>
+          <b id="warning"></b> <button id="more">Load older sales</button>
+        </div>
+        <section class="summary">
+          <div class="filters">
+            <label>From<select id="first"></select></label
+            ><label>Through<select id="last"></select></label>
+            <label
+              >Property<select id="type">
+                <option value="">All home types</option>
+              </select></label
+            >
+            <label
+              >Tenure<select id="tenure">
+                <option value="">All tenures</option>
+                <option value="freehold">Freehold</option>
+                <option value="leasehold">Leasehold</option>
+              </select></label
+            >
+            <label
+              >Price Paid category<select id="category">
+                <option value="A">A · Standard</option>
+                <option value="B">B · Additional</option>
+                <option value="">Both categories</option>
+              </select></label
+            >
+          </div>
+          <div class="actionrow narrow">
+            <label
+              ><span id="filterName">Filter by group</span
+              ><input
+                type="search"
+                autocomplete="off"
+                maxlength="120"
+                id="term" /></label
+            ><button id="clear">Reset filters</button
+            ><a class="fine" href="#methods">What counts as a sale?</a>
+          </div>
+          <p id="empty" role="status" hidden></p>
+          <div id="analysis">
+            <div class="stats" aria-live="polite">
+              <div>
+                <small>Sales in selection</small><strong id="count"></strong>
+              </div>
+              <div>
+                <small>Median sale price</small><strong id="median"></strong>
+              </div>
+              <div>
+                <small>Lowest to highest</small><strong id="span"></strong>
+              </div>
+              <div>
+                <small>Address groups with repeat sales</small
+                ><strong id="repeat"></strong>
+              </div>
+            </div>
+            <div class="panels">
+              <div>
+                <div class="sectionhead">
+                  <h3>Sales by year</h3>
+                  <label
+                    >Show<select id="metric">
+                      <option value="median">Median price</option>
+                      <option value="count">Sale count</option>
+                    </select></label
+                  >
+                </div>
+                <p class="fine" id="plotInfo">
+                  Choose a bar to see that year’s sales. Gaps mean no matching
+                  records. Prices are in pounds at the time of sale.
+                </p>
+                <div
+                  id="plot"
+                  role="group"
+                  aria-label="Inspect an individual year"
+                ></div>
+                <div id="axis" class="fine"></div>
+                <div class="yearinfo">
+                  <strong id="yearInfo"></strong>
+                  <div class="actionrow">
+                    <button id="seeYear">See these sales ↓</button
+                    ><button id="all">All years</button>
+                  </div>
+                </div>
+                <p class="fine">
+                  One sale can change the median substantially. Use
+                  <a href="../uk/">UK prices</a> for an index that adjusts for
+                  the mix of homes.
+                </p>
+              </div>
+              <article id="history" tabindex="-1">
+                <h3>Follow one address</h3>
+                <label
+                  >Matching records, most sales first<select id="group"></select
+                ></label>
+                <p id="delta"></p>
+                <div id="trail"></div>
+                <p class="fine" id="detail"></p>
+              </article>
+            </div>
+          </div>
+        </section>
+        <section id="ledger" tabindex="-1">
+          <div class="sectionhead">
+            <h2 id="ledgerTitle">Sales</h2>
+            <label
+              >Order<select id="sort">
+                <option value="new">Newest first</option>
+                <option value="old">Oldest first</option>
+                <option value="high">Highest price</option>
+                <option value="low">Lowest price</option>
+              </select></label
+            >
+          </div>
+          <p id="ledgerNote" class="fine"></p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Transfer date</th>
+                  <th scope="col">Price</th>
+                  <th scope="col" id="colLabel">Group</th>
+                  <th scope="col">Property</th>
+                  <th scope="col">Tenure</th>
+                  <th scope="col">Source</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <div class="actionrow paginate">
+            <button id="prev">Previous</button><span id="page"></span
+            ><button id="next">Next</button
+            ><button id="showAll">Show all years</button>
+          </div>
+        </section>
+      </div>
+      <section id="methods" class="sources">
+        <h2>What these records show</h2>
+        <p>
+          Each entry is a transfer for value recorded by HM Land Registry in
+          England or Wales. These prices are in nominal pounds. They exclude
+          gifts and unregistered sales. The latest two months are incomplete,
+          and older records can be corrected. Sale dates refer to the transfer,
+          even when registration happened later.
+        </p>
+        <p>
+          <strong>Category A</strong> covers standard single residential
+          purchases from January 1995. <strong>Category B</strong> covers
+          additional transactions identified from October 2013, including some
+          repossessions, buy-to-let purchases and transfers to organisations.
+          The reason for an individual B entry is unavailable. Both views
+          exclude properties classed as “Other”.
+        </p>
+        <p>
+          <strong>Address matches</strong> use the registry’s address
+          identifier. Changes in spelling, postcodes or unit numbering can split
+          a history. A building may be subdivided or rebuilt. A match alone
+          cannot prove that the same property changed hands, who owned it or how
+          much anyone earned.
+        </p>
+        <p>
+          The examples contain sale records grouped by number, with house, flat
+          and street text removed. For live results, the registry supplies
+          address details directly to your browser for viewing residential sale
+          prices. The app saves no search history. Opening official links sends
+          the selected search or transaction identifier to the registry. The
+          service has separate
+          <a
+            href="https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads#licence"
+            >Royal Mail and Ordnance Survey address conditions</a
+          >.
+        </p>
+        <p>
+          Contains HM Land Registry data © Crown copyright and database right
+          2021. This data is licensed under the
+          <a
+            href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+            >Open Government Licence v3.0</a
+          >.
+        </p>
+        <p class="actionrow">
+          <a href="https://landregistry.data.gov.uk/app/ppd/"
+            >Search official Price Paid Data</a
+          ><a href="https://www.gov.uk/guidance/about-the-price-paid-data"
+            >Coverage and exclusions</a
+          ><a href="../bc-property-transfers/">BC transfer summaries</a>
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
