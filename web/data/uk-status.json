@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-12T08:37:38+00:00",
+  "checked_at": "2026-12-20T10:35:23+00:00",
   "first": "1968-04",
-  "edition": "2026-09",
+  "edition": "2026-10",
   "areas": 405,
-  "observations": 152730,
+  "observations": 153135,
   "credit": "Contains HM Land Registry data © Crown copyright and database right 2020. This data is licensed under the Open Government Licence v3.0.",
-  "source": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/UK-HPI-full-file-2026-09.csv",
-  "report": "https://www.gov.uk/government/statistical-data-sets/uk-house-price-index-data-downloads-september-2026",
+  "source": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/UK-HPI-full-file-2026-10.csv",
+  "report": "https://www.gov.uk/government/statistical-data-sets/uk-house-price-index-data-downloads-october-2026",
   "fields": {
     "AveragePrice": 405,
     "DetachedPrice": 393,
