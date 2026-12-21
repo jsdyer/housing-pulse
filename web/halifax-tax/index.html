@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>After the sale · Halifax property tax comparison · Housing Pulse</title>
+<meta name="description" content="Compare capped and uncapped residential assessments at the same 2026/27 Halifax tax rates. See the annual and monthly difference and check which area charges apply.">
+<link rel="canonical" href="https://coolcode.ca/housing-pulse/halifax-tax/">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+</head>
+<body data-tool-id="housing-pulse">
+<header>
+<nav><a href="../">← Housing Pulse</a><a href="https://coolcode.ca/">CoolCode</a></nav>
+<div class="intro">
+<div><p class="over">Halifax Regional Municipality · 2026/27</p>
+<h1>After the sale</h1>
+<p>Why might your property tax differ from the seller’s? Compare the same home with and without Nova Scotia’s assessment cap.</p></div>
+<svg viewBox="0 0 292 150" aria-hidden="true">
+<defs>
+<g id="home" stroke="#243f36" stroke-width="2" stroke-linejoin="round">
+<path fill="currentColor" d="M0 139V44L40 9l40 35v95Z"/>
+<path fill="#fffdf3" d="M11 57h19v26H11Zm39 0h19v26H50ZM28 139V99h24v40Z"/>
+<path d="M11 70h19m20 0h19M20 57v26m40-26v26M0 44h80M-3 44 40 6l43 38M20 139v-5h40v5" fill="#fffdf3"/>
+<circle fill="#fffdf3" cx="40" cy="28" r="6"/>
+</g>
+</defs>
+<circle cx="221" cy="36" r="27" fill="#ebc487"/>
+<use href="#home" x="10" y="8" color="#74ac9e"/>
+<use href="#home" x="200" y="8" color="#e8bc76"/>
+<use href="#home" transform="translate(93 -6) scale(1.1)" color="#d67c55"/>
+<path stroke="#243f36" stroke-width="2" d="M0 147h292"/>
+</svg>
+</div>
+</header>
+<main>
+<noscript>This comparison needs JavaScript. Your inputs stay in this browser.</noscript>
+<div class="layout">
+<section class="controls">
+<h2>One home, two values</h2>
+<p>Use the capped and uncapped values from the same 2026 assessment notice. Use the assessed value for both if the cap field is blank. Do not enter a purchase price.</p>
+<form autocomplete="off" id="choices" data-edition="2026/27" novalidate>
+<div class="pair">
+<label>Seller’s capped ($)<input type="number" id="capped" required min="1" max="999999999" step="1" inputmode="numeric" value="300000"></label>
+<label>Uncapped ($)<input type="number" id="uncapped" required min="1" max="999999999" step="1" inputmode="numeric" value="450000"></label>
+</div>
+<label>Residential tax area<select id="area"><option>Urban</option><option>Suburban</option><option>Rural</option></select></label>
+<fieldset><legend>Area charges on the bill</legend>
+<div id="charges"></div>
+</fieldset>
+<p class="hint">Select only charges shown on the property’s tax bill or confirmed on the <a href="https://www.halifax.ca/home-property/property-taxes/tax-rates">municipal maps</a>. Changing areas clears these choices.</p>
+<button type="reset">Restore urban example</button>
+<button id="clear" type="button">Clear amounts</button>
+<a class="jump" href="#estimate">See updated comparison ↑</a>
+</form>
+</section>
+<section id="estimate" class="estimate" aria-label="Property tax comparison">
+<p class="over" id="kind">Urban example · 2026/27</p>
+<p id="alert" role="alert" hidden></p>
+<div id="answer" hidden>
+<div aria-live="polite" aria-atomic="true">
+<h2 id="change"></h2>
+<p id="annual"></p>
+</div>
+<div class="amount"><span>With cap <small id="low"></small></span><strong id="before"></strong></div>
+<div class="bar"><div id="bar"></div></div>
+<div class="amount"><span>Without cap <small id="high"></small></span><strong id="after"></strong></div>
+<div class="bar full"></div>
+<details open><summary>How the rates add up</summary>
+<p id="formula"></p>
+<dl id="lines"></dl>
+<div class="amount total"><strong>Combined rate</strong><strong id="total"></strong></div>
+</details>
+</div>
+<p class="hint">Annual CAD estimates for the selected charges only. Excludes additional community rates, private road fees, local improvement charges, rebates and one-time transfer taxes. Actual assessments and rates can change.</p>
+<a class="jump" href="#capped">Edit values and charges ↓</a>
+</section>
+</div>
+<section class="timeline">
+<h2>When could the cap change?</h2>
+<ol>
+<li><strong>2026 · Sale</strong>The seller may pay tax on a capped value below the uncapped assessment. A sale usually affects the following assessment year.</li>
+<li><strong>2027 · Reassessment</strong>PVSC generally removes the cap the year after a sale. Transfers to certain family members can be exempt. The new assessed value and tax rates may differ from this example.</li>
+<li><strong>2028 · Eligibility</strong>The cap may return if the property qualifies. Ownership, residency and dwelling count matter. Condos must be owner occupied.</li>
+</ol>
+</section>
+<footer>
+<p>Read <a href="https://www.pvsc.ca/understand-your-assessment/capped-assessment-program">PVSC’s cap rules and family exceptions</a> and <a href="https://www.halifax.ca/home-property/property-taxes/tax-rates">Halifax’s 2026/27 rates and service maps</a>. Rates checked December 21, 2026. This comparison holds both assessments to one published schedule. It cannot predict your next bill.</p>
+<p>No address or login required. Assessment values stay in this tab. <a href="https://github.com/jsdyer/housing-pulse">Code and guide</a> · <a href="https://coolcode.ca/movebench/">Compare monthly moving costs</a></p>
+</footer>
+</main>
+</body>
+</html>

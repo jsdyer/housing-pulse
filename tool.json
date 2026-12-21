@@ -1,7 +1,7 @@
 {
   "id": "housing-pulse",
   "title": "Housing Pulse",
-  "description": "Compare Canadian rents, construction and BC transfers. Explore UK price trends and individual home sales in England and Wales.",
+  "description": "Compare Canadian rents, construction, BC transfers and Halifax property tax. Explore UK prices and sales in England and Wales.",
   "category": "money",
   "tags": [
     "housing",
@@ -22,7 +22,11 @@
     "property sales",
     "street history",
     "postcodes",
-    "England and Wales"
+    "England and Wales",
+    "Halifax",
+    "Nova Scotia",
+    "property tax",
+    "capped assessment"
   ],
   "icon": "building-2",
   "url": "/housing-pulse/",
@@ -31,7 +35,7 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "Monthly snapshots cover Canadian housing, BC transfers, UK prices and six postcode examples. Search HM Land Registry live for residential sales in England and Wales from 1995.",
+    "detail": "Monthly Canadian and UK housing snapshots, live England and Wales sales search from 1995 and a fixed Halifax residential tax comparison at 2026/27 rates.",
     "cadence": "Monthly",
     "probes": [
       {
