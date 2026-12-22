@@ -26,7 +26,7 @@ def main():
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
             with sync_playwright() as p:
-                browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE"))
+                browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE") or os.environ.get("CHROMIUM_PATH"))
                 page = browser.new_page(viewport={"width": 1280, "height": 1000})
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
@@ -70,6 +70,22 @@ def main():
                 check_card()
                 check_card(False)
                 assert "monthly gap" in page.inner_text("#pairs")
+                first, second = page.input_value("#left"), page.input_value("#right")
+                page.click("#swap")
+                assert (page.input_value("#left"), page.input_value("#right")) == (second, first)
+                page.select_option("#window", "12")
+                page.locator("#inspect").press("ArrowLeft")
+                assert page.input_value("#inspect") != page.locator("#inspect").get_attribute("max")
+                page.fill("#budget", "2300")
+                matched = page.locator("#matches strong").first.inner_text()
+                page.locator("#matches button").first.click()
+                assert page.input_value("#right").startswith(matched)
+                with page.expect_download() as saved:
+                    page.click("#csv")
+                csv = saved.value.path().read_text()
+                assert matched in csv and "4610009201" in csv and "CAD/month" in csv
+                page.click("#reset")
+                assert page.input_value("#budget") == "" and page.input_value("#left") == first
                 page.select_option("#metric","Average paid rent")
                 check_card()
                 page.select_option("#metric","Rental vacancy rate")
@@ -97,6 +113,10 @@ def main():
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
                 page.get_by_role("link", name="Find a city or province").click()
+                page.fill("#report-search", "Montreal")
+                assert page.get_by_role("link", name="Montréal", exact=True).is_visible()
+                assert not page.get_by_role("link", name="Halifax", exact=True).is_visible()
+                page.fill("#report-search", "")
                 page.get_by_role("link", name="Halifax", exact=True).click()
                 assert page.get_by_role("heading", level=1).inner_text() == "What does it cost to rent in Halifax?"
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

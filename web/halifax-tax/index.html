@@ -7,35 +7,31 @@
 <meta name="description" content="Compare capped and uncapped residential assessments at the same 2026/27 Halifax tax rates. See the annual and monthly difference and check which area charges apply.">
 <link rel="canonical" href="https://coolcode.ca/housing-pulse/halifax-tax/">
 <link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="./style.css">
 <script type="module" src="./app.mjs"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<script type="module" src="../navigation.mjs"></script>
 </head>
-<body data-tool-id="housing-pulse">
+<body data-tool-id="housing-pulse" data-no-coolcode-discovery>
+<a class="skip" href="#main">Skip to tax comparison</a>
 <header>
-<nav><a href="../">← Housing Pulse</a><a href="https://coolcode.ca/">CoolCode</a></nav>
-<div class="intro">
-<div><p class="over">Halifax Regional Municipality · 2026/27</p>
+<nav><a href="https://coolcode.ca/">← CoolCode</a><a href="../">Housing Pulse</a></nav>
+<div class="heading"><p class="over"><a href="../">Housing Pulse</a> · Halifax · 2026/27</p>
 <h1>After the sale</h1>
-<p>Why might your property tax differ from the seller’s? Compare the same home with and without Nova Scotia’s assessment cap.</p></div>
-<svg viewBox="0 0 292 150" aria-hidden="true">
-<defs>
-<g id="home" stroke="#243f36" stroke-width="2" stroke-linejoin="round">
-<path fill="currentColor" d="M0 139V44L40 9l40 35v95Z"/>
-<path fill="#fffdf3" d="M11 57h19v26H11Zm39 0h19v26H50ZM28 139V99h24v40Z"/>
-<path d="M11 70h19m20 0h19M20 57v26m40-26v26M0 44h80M-3 44 40 6l43 38M20 139v-5h40v5" fill="#fffdf3"/>
-<circle fill="#fffdf3" cx="40" cy="28" r="6"/>
-</g>
-</defs>
-<circle cx="221" cy="36" r="27" fill="#ebc487"/>
-<use href="#home" x="10" y="8" color="#74ac9e"/>
-<use href="#home" x="200" y="8" color="#e8bc76"/>
-<use href="#home" transform="translate(93 -6) scale(1.1)" color="#d67c55"/>
-<path stroke="#243f36" stroke-width="2" d="M0 147h292"/>
-</svg>
+<p>Why might your property tax differ from the seller’s? Compare the same home with and without Nova Scotia’s assessment cap.</p>
+<div class="market-tabs" role="navigation" aria-label="Housing tools">
+      <a href="../">Canada</a>
+      <a href="../bc-property-transfers/">BC transfers</a>
+      <a href="./" aria-current="page">Halifax property tax</a>
+      <a href="../uk/">UK prices</a>
+      <a href="../sales/">England &amp; Wales sales</a>
+      <a href="../uk/#company-files">Company ownership</a>
+      <a href="../international/">Canada vs UK</a>
+    </div>
 </div>
 </header>
-<main>
+<main id="main">
 <noscript>This comparison needs JavaScript. Your inputs stay in this browser.</noscript>
 <div class="layout">
 <section class="controls">
@@ -89,7 +85,7 @@
 <footer>
 <p>Read <a href="https://www.pvsc.ca/understand-your-assessment/capped-assessment-program">PVSC’s cap rules and family exceptions</a> and <a href="https://www.halifax.ca/home-property/property-taxes/tax-rates">Halifax’s 2026/27 rates and service maps</a>. Rates checked December 21, 2026. This comparison holds both assessments to one published schedule. It cannot predict your next bill.</p>
 <p>No address or login required. Assessment values stay in this tab. <a href="https://github.com/jsdyer/housing-pulse">Code and guide</a> · <a href="https://coolcode.ca/movebench/">Compare monthly moving costs</a></p>
-</footer>
+<p data-coolcode-commitments>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p></footer>
 </main>
 </body>
 </html>

@@ -204,6 +204,10 @@ function switchPanel(){
   const file=isCompany();
   $('companies').classList.toggle('open',file);
   $('market').hidden=file;
+  document.querySelector('h1').textContent = file ? 'Company ownership' : 'UK house prices';
+  document.querySelector('h1 + p').textContent = file ?
+    'Compare the size of the UK and overseas company registers for properties in England and Wales.' :
+    'Compare two places over time or find local areas near a price you choose.';
   $(file?'prices-link':'company-link').removeAttribute('aria-current');
   $(file?'company-link':'prices-link').setAttribute('aria-current','page');
   if(file)companies();

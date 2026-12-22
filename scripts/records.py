@@ -70,9 +70,9 @@ def write_page(stage, key, title, headline, description, body):
     page = f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)} · Housing Pulse</title><meta name="description" content="{escape(description, quote=True)}"><link rel="canonical" href="{canonical}">
 <link rel="icon" type="image/svg+xml" href="{base}mark.svg"><link rel="stylesheet" href="{base}style.css"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head>
-<body data-tool-id="housing-pulse"><a class="skip" href="#main">Skip to figures</a><header><nav aria-label="Site">{directory} {link('https://coolcode.ca/', 'CoolCode.ca')}</nav>
+<body data-tool-id="housing-pulse" data-no-coolcode-discovery><a class="skip" href="#main">Skip to figures</a><header><nav aria-label="Site">{directory} {link('https://coolcode.ca/', 'CoolCode.ca')}</nav>
 <div class="heading"><p class="over">Housing Pulse</p><h1>{escape(headline)}</h1><p>{escape(description)}</p></div></header>
-<main id="main">{body}</main><footer><p>{link(base, 'Open Housing Pulse')} · {link('/report/?tool=housing-pulse', 'Report an issue')}</p></footer></body></html>'''
+<main id="main">{body}</main><footer><p>{link(base, 'Open Housing Pulse')} · {link('/report/?tool=housing-pulse', 'Report an issue')}</p><p data-coolcode-commitments>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p></footer></body></html>'''
     dest = stage / path
     dest.mkdir(parents=True, exist_ok=True)
     if (dest / 'index.html').exists():
@@ -214,6 +214,7 @@ def publish(stage, data, status):
     if not metros or not annual:
         raise ValueError('No usable housing reports in this edition')
     body = '<section><h2>Find your rental market</h2><p>Choose a metropolitan area to see monthly rents for apartments, houses and rooms wherever estimates are available.</p>'
+    body += '<label hidden>Search by city or province<input type="search" id="report-search" placeholder="Try Montréal or Ontario"><span role="status" id="result-count"></span></label><script type="module" src="../reports.mjs"></script>'
     body += '<p>' + link('rent-increase-rules/', 'Check rent increase limits and notice in four provinces') + '</p>'
     grouped = set()
     for label, places in REGIONS.items():

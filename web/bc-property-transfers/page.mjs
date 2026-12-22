@@ -26,10 +26,22 @@ try {
     const pair = [places[left.value],places[right.value]];
     const index = metric.value === 'market' ? 0 : 1;
     const label = metric.selectedOptions[0].textContent;
-    selected.textContent = `${month.value} · ` + pair.map(p => {
+    selected.className = 'kpis';
+    selected.replaceChildren(...pair.map(p => {
       const [all,residential,median] = p.months[month.value] ?? [];
-      return `${p.name}: ${display(all)} market transfers, ${display(residential)} residential. Median FMV (all market transfers): ${median == null ? 'unavailable' : currency.format(median)}.`;
-    }).join(' ');
+      const card = document.createElement('article');
+      card.className = 'kpi';
+      const amount = document.createElement('strong');
+      amount.className = 'big';
+      amount.textContent = display(index ? residential : all);
+      const detail = document.createElement('p');
+      detail.textContent = p.name + ': ' + display(all) + ' market transfers, ' + display(residential) + ' residential. Median FMV (all market transfers): ' +
+        (median == null ? 'unavailable' : currency.format(median)) + '.';
+      const caption = document.createElement('h3');
+      caption.textContent = p.name + ' · ' + month.value;
+      card.append(caption,amount,' ' + label.toLowerCase(),detail);
+      return card;
+    }));
     table.replaceChildren();
     const cap = table.createCaption(); cap.textContent = label + ' by month';
     const row = table.createTHead().insertRow();

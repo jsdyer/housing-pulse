@@ -1,29 +1,14 @@
-:root {
-  --ink:#21362f; --muted:#4e6159; --accent:#146353; --second:#a85330;
-  --wash:#e1ebe1; --rule:#b5bfb0; --paper:#f6f5ee; --card:#fffef8;
-  color:var(--ink); background:var(--paper); font:16px/1.5 system-ui,sans-serif;
-}
-* {box-sizing:border-box}
-body,fieldset,dd {margin:0}
-a {color:var(--accent); text-underline-offset:3px}
-:focus-visible {outline:3px solid var(--second); outline-offset:3px}
-header {background:var(--wash); border-bottom:1px solid var(--rule)}
-nav,.intro,main {width:min(68rem,92%); margin:auto}
-nav,.intro,.amount {display:flex; align-items:center; justify-content:space-between; gap:1rem}
-nav {font-size:.92rem; padding-block:.8rem; border-bottom:1px solid var(--rule)}
-.intro {padding-block:1.6rem; gap:2rem}
-.intro p {max-width:56ch; margin:.5rem 0 0; font-size:1.1rem}
-.intro svg {width:24%; flex:none}
-p.over,.estimate .over {font:650 .8rem/1.4 ui-monospace,monospace; text-transform:uppercase; letter-spacing:.05em; margin:0 0 .55rem; color:var(--accent)}
-h1,h2 {font:500 clamp(2.8rem,6vw,4.8rem)/1.05 Georgia,serif; letter-spacing:-.04em; margin:0}
-h2 {font-size:clamp(1.7rem,3vw,2rem)}
+.amount {display:flex;align-items:center;justify-content:space-between;gap:1rem}
+fieldset,dd {margin:0}
+.estimate .over{margin-top:0}
+.layout > section{margin:0}
+main footer{width:100%}
 .layout,.pair,ol {display:grid; grid-template-columns:1fr 1fr; gap:clamp(1rem,3vw,2.6rem)}
 .layout {margin-block:1.6rem}
 .controls,.estimate {padding:clamp(1rem,2vw,1.7rem); min-width:0}
 .controls p {margin:.7rem 0 1.1rem}
 .pair {gap:.8rem}
 label,legend {font-weight:650; display:block; font-size:.96rem; min-width:0}
-input,select,button {font:inherit; color:inherit; background:white; border:1px solid var(--rule); border-radius:.36rem; padding:.65rem}
 select,input {width:100%; margin:.3rem 0 1rem; font-size:1rem}
 input[type=checkbox] {margin:0; width:1.1rem; height:1.1rem; accent-color:var(--accent)}
 fieldset {padding:0; border:none; min-width:0}
@@ -40,7 +25,7 @@ button:hover,#choices button[type=reset] {background:var(--accent); color:white}
 #change {font-size:clamp(2.1rem,4vw,3rem); color:#8d4022; overflow-wrap:anywhere}
 #annual {margin:.6rem 0 1.1rem}
 .bar {background:#eae8dc; margin:.35rem 0 1rem}
-.bar div,.bar.full {height:.8rem; background:var(--accent)}
+.bar div,.bar.full {border-radius:.3rem;height:.8rem; background:var(--accent)}
 .bar.full {background:var(--second)}
 #formula {font-size:.95rem}
 details {border-block:1px dashed var(--rule); padding:.85rem 0}
@@ -53,23 +38,17 @@ li strong {display:block; padding:.6rem 0; border-top:2px solid var(--accent)}
 footer {border-top:1px solid var(--rule); padding:.5rem 0 1.5rem}
 @media(max-width:800px){
   .layout,ol {grid-template-columns:1fr}
-  .controls {padding:0}
+  .controls {padding:.9rem}
   .estimate {grid-row:1}
-  .intro svg {width:21%}
   #lines {gap:.1rem .5rem}
 }
 @media(max-width:590px){
-  .intro {position:relative}
-  .intro svg {position:absolute; right:0; top:3.1rem; max-width:5rem}
-  .intro p {font-size:1rem}
-  .intro p.over {font-size:.72rem}
-  h1 {font-size:clamp(1.95rem,8vw,2.9rem); max-width:75%}
   .amount {flex-wrap:wrap; gap:.3rem}
   .pair {gap:.4rem}
   .pair label {font-size:.85rem}
   .pair input {padding:.65rem .3rem}
 }
-@media(max-width:380px){.intro svg {display:none}h1 {max-width:none}}
+
 .amount small {color:var(--muted)}
 .jump {display:none}
 @media(max-width:800px){

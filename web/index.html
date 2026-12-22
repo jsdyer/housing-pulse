@@ -1,8 +1,140 @@
-<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canadian Rent, Earnings and Housing Construction · CoolCode</title><meta name="description" content="{{DESCRIPTION}}"><link rel="icon" type="image/svg+xml" href="./mark.svg"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script><script type="module" src="./context.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
-<link rel="canonical" href="https://coolcode.ca/housing-pulse/">
-</head><body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to comparison</a><header><nav><a href="https://coolcode.ca/">← CoolCode</a><a href="{{SOURCE_URL}}">Code and guide ↗</a></nav><div class="heading"><p class="over">Canadian housing markets · Survey comparison</p><h1>{{TITLE}}</h1><p>Compare rent by apartment size, see what existing tenants pay, or follow housing construction in the markets you choose.</p><div class="market-tabs" role="navigation" aria-label="Housing tools"><a href="./" aria-current="page">Canada</a><a href="./bc-property-transfers/">BC transfers</a><a href="./halifax-tax/">Halifax property tax</a><a href="./uk/">UK prices</a><a href="./sales/">England &amp; Wales sales</a><a href="./uk/#company-files">Company ownership</a><a href="./international/">Canada vs UK</a></div><p><a href="./records/">Find a city or province</a>{{MARKET_LINKS}} · <a href="./records/rent-increase-rules/">Check rent increase rules</a></p></div></header><main id="main"><p id="status" role="status" class="meta">Loading the published edition…</p><div id="content" hidden><section aria-label="Comparison controls"><div class="fields"><label>Measure<select id="metric"></select></label><label>Dwelling or market type<select id="kind"></select></label><label>First market<select id="left"></select></label><label>Second market<select id="right"></select></label></div></section>
-<section><div class="sectionhead"><h2>Market comparison</h2><label>Reference period<select id="period"></select></label></div><p id="method"></p><div id="cards" class="kpis" aria-live="polite"></div><p id="summary"></p><label class="filter">Chart window<select id="window"><option value="24">Last 24 periods</option><option value="12">Last 12 periods</option><option value="all">Full series</option></select></label><div id="legend" class="legend"></div><div id="chart"></div>
-<section id="gaps" hidden><h3>Asking rent minus paid rent</h3>
-<p>Compare the same quarter, market and unit type. Advertised units and rented homes can differ. The gap cannot predict a particular tenant’s increase. The twelve-month figure simply repeats that gap.</p>
-<p>Each row uses the same scale from $0. Blue marks paid rent and orange marks asking rent. Brackets retain the source flags.</p><div id="pairs"></div></section><details><summary>Source values and quality flags</summary><div class="scroll"><table id="table"></table></div></details><p><a id="tablelink">Open the source table ↗</a></p></section></div><section id="annual" aria-label="Rent earnings and construction"><p class="over">THE SAME PLACE · THE SAME YEARS</p><h2>Rent, earnings and completed homes</h2><p>Compare rent-price growth with average earnings and housing completions across complete calendar years. This panel uses Canada or an exact province, never a city paired with a provincial wage.</p><div class="fields"><label>Geography<select id="context-geo"></select></label><label>From year<select id="context-from"></select></label><label>To year<select id="context-to"></select></label></div><p><button id="context-common">Use latest years with all three measures</button></p><p id="context-status" role="status">Loading comparable series…</p><div id="context-cards" class="kpis"></div><p id="context-summary"></p><details><summary>Annual values</summary><div class="scroll"><table id="context-table"></table></div></details><p class="meta">Rent CPI measures rental price change, not advertised dollars. Earnings describe payroll employees and can change when the mix of jobs changes. Completions cover all areas, total dwelling units. These are different populations within the same province, so their growth does not establish causation or an individual's affordability. Monthly CPI/earnings are averaged only when all 12 months are published. Geographic definitions can change across census vintages. Each card shows its latest year with a published value.</p><p><a href="./data/context.json">Download compatible annual series</a></p></section><section class="sources"><h2>Sources and method</h2><p>The picker lists the geographies and unit types in each source. A period with no published value is shown as unavailable. Compare the same indicator and period across markets. Markets differ in population. Rental and construction surveys cover different units.</p><div><a href="https://www.statcan.gc.ca/en/reference/agreement_CMHC">CMHC data licence</a> · <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=4610009201">Quarterly rent statistics</a><p>For mortgage payments behind schedule, CMHC publishes a separate quarterly <a href="https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/housing-data/data-tables/mortgage-and-debt/mortgage-delinquency-rate-canada-provinces-cmas">mortgage delinquency table for Canada, provinces and selected metro areas</a>, sourced from Equifax Canada.</p><p id="credit"></p></div></section><noscript>Enable JavaScript to use the comparison controls.</noscript></main><footer><p><a href="https://coolcode.ca/report/?tool=housing-pulse" referrerpolicy="no-referrer">Report an issue</a></p></footer>
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Canadian Rent, Earnings and Housing Construction · CoolCode</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <link rel="canonical" href="https://coolcode.ca/housing-pulse/">
+  <link rel="icon" type="image/svg+xml" href="./mark.svg">
+  <link rel="preload" href="./fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./neighbourhood.webp" as="image">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./compare.css">
+  <script type="module" src="./app.mjs"></script>
+  <script type="module" src="./navigation.mjs"></script>
+  <script type="module" src="./context.mjs"></script>
+  <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+</head>
+<body data-tool-id="{{TOOL_ID}}" data-no-coolcode-discovery>
+<a class="skip" href="#main">Skip to comparison</a>
+<header>
+  <nav><a href="https://coolcode.ca/">← CoolCode</a><a href="{{SOURCE_URL}}">Code and guide</a></nav>
+  <div class="heading">
+    <p class="over">Canadian housing markets</p>
+    <h1>{{TITLE}}</h1>
+    <p>Compare asking and paid rents, vacancy rates and new homes across Canada.</p>
+    <div class="shortcuts">
+      <a href="./records/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Find a city or province</a>
+      <a href="./records/rent-increase-rules/">Rent increase rules <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="market-tabs" role="navigation" aria-label="Housing tools">
+      <a href="./" aria-current="page">Canada</a>
+      <a href="./bc-property-transfers/">BC transfers</a>
+      <a href="./halifax-tax/">Halifax property tax</a>
+      <a href="./uk/">UK prices</a>
+      <a href="./sales/">England &amp; Wales sales</a>
+      <a href="./uk/#company-files">Company ownership</a>
+      <a href="./international/">Canada vs UK</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <p id="status" role="status">Loading the published edition…</p>
+  <div id="content" hidden>
+    <section id="comparison" aria-labelledby="compare-title">
+      <div class="sectionhead">
+        <h2 id="compare-title">Compare markets</h2>
+        <div class="actionrow">
+          <button id="reset" class="quiet" type="button">Reset</button>
+          <button id="share" class="outline" type="button">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 15 6-6m-5.5-.5L14 4a4.25 4.25 0 0 1 6 6l-4.5 4.5m-1 1L10 20a4.25 4.25 0 0 1-6-6l4.5-4.5"/></svg>
+            <span aria-live="polite">Copy link</span>
+          </button>
+        </div>
+      </div>
+      <label id="copy-link" hidden>Copy this comparison link<input id="link" readonly></label>
+      <div class="fields selectors">
+        <label>Measure<select id="metric"></select></label>
+        <label>Dwelling or market type<select id="kind"></select></label>
+        <label>Reference period<select id="period"></select></label>
+      </div>
+      <div class="comparison-grid">
+        <div id="cards">
+          <article><label><span class="sr">First market</span><select id="left"></select></label><div aria-live="polite"></div></article>
+          <article><label><span class="sr">Second market</span><select id="right"></select></label><div aria-live="polite"></div></article>
+          <button id="swap" type="button" title="Swap markets" aria-label="Swap markets">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-4-4m4 12H4l4 4"/></svg>
+          </button>
+        </div>
+        <div id="summary" aria-live="polite"></div>
+      </div>
+      <p id="flags" hidden>Values marked [E] require caution. [F] means the source withheld an unreliable estimate.</p>
+      <div class="sectionhead history">
+        <h3 id="history-title">Trend over time</h3>
+        <label><span class="sr">Chart window</span><select id="window">
+          <option value="24">Last 24 periods</option><option value="12">Last 12 periods</option><option value="all">Full series</option>
+        </select></label>
+      </div>
+      <div id="chart"></div>
+      <label><span class="sr">Inspect a period on the chart</span><input id="inspect" type="range" min="0" value="0"></label>
+      <div id="legend"></div>
+      <div class="actionrow below-chart">
+        <details><summary>Source values and quality flags</summary>
+          <p class="fine" id="quality"></p>
+          <div class="scroll"><table id="table"></table></div>
+        </details>
+        <button id="csv" type="button" class="outline">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Chart CSV
+        </button>
+      </div>
+      <p class="fine"><span id="method"></span> <a id="tablelink">Open the source table</a></p>
+      <div class="actionrow jump"><a href="#finder" id="find-link">Find rents near a price ↓</a><a href="#annual">Rent and earnings by province ↓</a></div>
+    </section>
+
+    <div id="rents">
+      <section id="finder" aria-labelledby="find-title">
+        <p class="over">Explore other markets</p>
+        <h2 id="find-title">Rents near a price</h2>
+        <p id="find-label"></p>
+        <div class="actionrow">
+          <label>Monthly target in CAD<input id="budget" type="number" inputmode="decimal" placeholder="Enter an amount" min="0" step="0.01"></label>
+          <button id="use-first" type="button" class="outline">Use first market</button>
+        </div>
+        <p id="found" role="status" class="fine"></p>
+        <div id="matches" class="scroll" tabindex="0" aria-label="Rent matches"></div>
+        <p class="fine">The target stays in this tab. Each figure is a market average. Individual homes can cost more or less.</p>
+      </section>
+
+      <section id="gaps" aria-labelledby="gap-title">
+        <p class="over">Advertised and occupied units</p>
+        <h2 id="gap-title">Asking vs paid rent</h2>
+        <p>How much more or less do listings cost than the rent tenants pay? Compare the same quarter, market and unit type.</p>
+        <p class="key"><span>Paid</span><span>Asking</span> · Monthly CAD from $0</p>
+        <div id="pairs" class="scroll" tabindex="0" aria-label="Asking and paid rent history"></div>
+        <p class="fine">Choose a quarter to see it in the chart. The gap is asking rent minus paid rent. Homes can differ, so repeating it over 12 months cannot predict an individual tenant’s increase.</p>
+      </section>
+    </div>
+  </div>
+<section id="annual" aria-label="Rent earnings and construction">
+<p class="over">Province by province</p><h2>Rent, earnings and completed homes</h2>
+<p>Compare rent-price growth with average earnings and housing completions across complete calendar years. This panel uses Canada or an exact province, never a city paired with a provincial wage.</p>
+<div class="fields"><label>Geography<select id="context-geo"></select></label><label>From year<select id="context-from"></select></label><label>To year<select id="context-to"></select></label></div>
+<p><button id="context-common">Use latest years with all three measures</button></p>
+<p id="context-status" role="status">Loading comparable series…</p>
+<div id="context-cards" class="kpis"></div>
+<p id="context-summary"></p><details><summary>Annual values</summary>
+<div class="scroll"><table id="context-table"></table></div></details>
+<p class="fine">Rent CPI measures rental price change, not advertised dollars. Earnings describe payroll employees and can change when the mix of jobs changes. Completions cover all areas, total dwelling units. These are different populations within the same province, so their growth does not establish causation or an individual's affordability. Monthly CPI/earnings are averaged only when all 12 months are published. Geographic definitions can change across census vintages. Each card shows its latest year with a published value.</p>
+<p><a href="./data/context.json">Download compatible annual series</a></p></section>
+<section class="sources"><h2>Sources and method</h2>
+  <p data-coolcode-data-date id="retrieval" class="meta"></p>
+  <p id="examples"><a href="./records/">Local reports</a>{{MARKET_LINKS}}</p>
+<p>The picker lists the geographies and unit types in each source. A period with no published value is shown as unavailable. Compare the same indicator and period across markets. Markets differ in population. Rental and construction surveys cover different units.</p>
+<div><a href="https://www.statcan.gc.ca/en/reference/agreement_CMHC">CMHC data licence</a> · <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=4610009201">Quarterly rent statistics</a>
+<p>For mortgage payments behind schedule, CMHC publishes a separate quarterly <a href="https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/housing-data/data-tables/mortgage-and-debt/mortgage-delinquency-rate-canada-provinces-cmas">mortgage delinquency table for Canada, provinces and selected metro areas</a>, sourced from Equifax Canada.</p>
+<p id="credit"></p></div></section><noscript>Enable JavaScript to use the comparison controls.</noscript></main><footer>
+  <p><a href="https://coolcode.ca/">CoolCode</a> · <a href="{{SOURCE_URL}}">Code and guide</a> · <a href="https://coolcode.ca/report/?tool=housing-pulse" referrerpolicy="no-referrer">Report an issue</a></p>
+  <p data-coolcode-commitments>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>
+</footer>
 </body></html>

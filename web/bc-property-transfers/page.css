@@ -15,3 +15,13 @@ footer{border-top:1px solid var(--rule);max-width:76rem;margin:auto;padding:1rem
  table:not(#history) :is(th,td){padding:.45rem .25rem}
  table:not(#history) th[scope=row]{position:sticky;left:0}
 }
+#main>.scroll{border:1px solid var(--rule);border-radius:.7rem;background:white}
+#main caption{padding:.7rem 1rem;color:var(--accent)}
+#main .controls{background:white;border:1px solid var(--rule);border-radius:.7rem;padding:1.25rem}
+#history td:last-child .bar{background:var(--second)}
+#history .bar{border-radius:4px;margin-top:.3rem}
+#selected{margin-block:1rem}
+#selected p{font-size:.94rem}
+#selected .kpi{border-left:4px solid var(--accent);border-top:0}
+#selected .kpi+article{border-color:var(--second)}
+@media(max-width:640px){#main .controls{padding:.7rem}}
